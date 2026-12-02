@@ -1,0 +1,98 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Generating train split:   0%|          | 0/3760 [00:00<?, ? examples/s]Generating train split:   3%|▎         | 100/3760 [00:00<00:05, 672.93 examples/s]Generating train split:  19%|█▊        | 700/3760 [00:00<00:01, 2645.50 examples/s]Generating train split:  32%|███▏      | 1200/3760 [00:00<00:00, 2783.10 examples/s]Generating train split:  45%|████▌     | 1700/3760 [00:00<00:00, 2721.49 examples/s]Generating train split:  59%|█████▊    | 2200/3760 [00:00<00:00, 3241.76 examples/s]Generating train split:  72%|███████▏  | 2700/3760 [00:00<00:00, 3238.06 examples/s]Generating train split:  85%|████████▌ | 3200/3760 [00:01<00:00, 3270.88 examples/s]Generating train split:  98%|█████████▊| 3700/3760 [00:01<00:00, 3277.27 examples/s]Generating train split: 100%|██████████| 3760/3760 [00:01<00:00, 2978.05 examples/s]
+Generating test split:   0%|          | 0/1880 [00:00<?, ? examples/s]Generating test split:  16%|█▌        | 300/1880 [00:00<00:00, 2494.15 examples/s]Generating test split:  43%|████▎     | 800/1880 [00:00<00:00, 3188.05 examples/s]Generating test split:  64%|██████▍   | 1200/1880 [00:00<00:00, 2959.46 examples/s]Generating test split:  85%|████████▌ | 1600/1880 [00:00<00:00, 2901.58 examples/s]Generating test split: 100%|██████████| 1880/1880 [00:00<00:00, 2768.12 examples/s]
+== clip_b32_openai
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 17919.37it/s]
+  train: (2820, 512)  138 img/s
+  val: (940, 512)  158 img/s
+  test: (1880, 512)  145 img/s
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+== clip_b16_openai
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 25926.55it/s]
+  train: (2820, 512)  64 img/s
+  val: (940, 512)  61 img/s
+  test: (1880, 512)  62 img/s
+== clip_l14_openai
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights:  75%|███████▍  | 440/590 [00:00<00:00, 4396.71it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 4297.26it/s]
+  train: (2820, 768)  14 img/s
+  val: (940, 768)  14 img/s
+  test: (1880, 768)  14 img/s
+== clip_b32_laion2b
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 5635.74it/s]
+  train: (2820, 512)  144 img/s
+  val: (940, 512)  129 img/s
+  test: (1880, 512)  146 img/s
+== siglip_b16_webli
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 4478.54it/s]
+  train: (2820, 768)  61 img/s
+  val: (940, 768)  62 img/s
+  test: (1880, 768)  62 img/s
+== convnext_b_in22k
+Traceback (most recent call last):
+  File "/content/proj/scripts/01_extract_features.py", line 95, in <module>
+    main()
+    ~~~~^^
+  File "/content/proj/scripts/01_extract_features.py", line 73, in main
+    res[split], ips = extract(encode, HFImages(hf, idx, tf), args.bs, args.workers, dev)
+                      ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/utils/_contextlib.py", line 124, in decorate_context
+    return func(*args, **kwargs)
+  File "/content/proj/scripts/01_extract_features.py", line 35, in extract
+    z = encode(x.to(dev, non_blocking=True))
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/timm/models/convnext.py", line 640, in forward
+    x = self.forward_features(x)
+  File "/usr/local/lib/python3.13/dist-packages/timm/models/convnext.py", line 622, in forward_features
+    x = self.stages(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/timm/models/convnext.py", line 312, in forward
+    x = self.blocks(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/container.py", line 259, in forward
+    input = module(input)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/timm/models/convnext.py", line 206, in forward
+    x = self.conv_dw(x)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1783, in _wrapped_call_impl
+    return self._call_impl(*args, **kwargs)
+           ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/module.py", line 1794, in _call_impl
+    return forward_call(*args, **kwargs)
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 565, in forward
+    return self._conv_forward(input, self.weight, self.bias)
+           ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/local/lib/python3.13/dist-packages/torch/nn/modules/conv.py", line 560, in _conv_forward
+    return F.conv2d(
+           ~~~~~~~~^
+        input, weight, bias, self.stride, self.padding, self.dilation, self.groups
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    )
+    ^
+RuntimeError: GET was unable to find an engine to execute this computation

@@ -1,0 +1,8 @@
+{
+  "img_per_s": 168.48194964083044,
+  "peak_mem_gb": 1.280208896,
+  "image_encoder_params_m": 27.820128,
+  "batch_size": 128,
+  "gpu": "Tesla T4",
+  "torch": "2.14.1+cu130"
+}

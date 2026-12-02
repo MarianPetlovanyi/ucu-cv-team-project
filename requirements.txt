@@ -1,0 +1,11 @@
+# Colab already ships torch/torchvision/transformers/timm/datasets; these are the versions this study ran with locally.
+torch>=2.4
+torchvision>=0.19
+transformers>=4.45
+timm>=1.0
+datasets>=3.0
+scikit-learn
+pandas
+matplotlib
+tensorboard
+typst  # report compilation

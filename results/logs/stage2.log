@@ -1,0 +1,733 @@
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+== convnext_b_in22k
+  train: (2820, 1024)  158 img/s
+  val: (940, 1024)  151 img/s
+  test: (1880, 1024)  149 img/s
+== convnext_t_in1k
+  train: (2820, 768)  151 img/s
+  val: (940, 768)  188 img/s
+  test: (1880, 768)  167 img/s
+prompt_set         name  photo  texture  ensemble8  describe8
+model                                                        
+clip_b16_openai   0.445  0.431    0.430      0.448      0.545
+clip_b32_laion2b  0.516  0.504    0.545      0.559      0.597
+clip_b32_openai   0.405  0.434    0.421      0.443      0.525
+clip_l14_openai   0.500  0.528    0.527      0.555      0.598
+siglip_b16_webli  0.623  0.637    0.627      0.647      0.661
+{'clip_b32_openai': {'prompt_set': 'describe8', 'val_acc': np.float64(0.528723418712616), 'test_acc': np.float64(0.5249999761581421)}, 'clip_b16_openai': {'prompt_set': 'describe8', 'val_acc': np.float64(0.5606383085250854), 'test_acc': np.float64(0.5452127456665039)}, 'clip_l14_openai': {'prompt_set': 'describe8', 'val_acc': np.float64(0.6234042644500732), 'test_acc': np.float64(0.5978723168373108)}, 'clip_b32_laion2b': {'prompt_set': 'describe8', 'val_acc': np.float64(0.5904255509376526), 'test_acc': np.float64(0.5968084931373596)}, 'siglip_b16_webli': {'prompt_set': 'describe8', 'val_acc': np.float64(0.664893627166748), 'test_acc': np.float64(0.6606382727622986)}}
+clip_b32_openai    k=  1  probe=0.342  mix=0.544  prior=0.537
+clip_b32_openai    k=  2  probe=0.441  mix=0.574  prior=0.582
+clip_b32_openai    k=  4  probe=0.542  mix=0.608  prior=0.621
+clip_b32_openai    k=  8  probe=0.619  mix=0.646  prior=0.659
+clip_b32_openai    k= 16  probe=0.669  mix=0.682  prior=0.694
+clip_b32_openai    k= 32  probe=0.720  mix=0.723  prior=0.728
+clip_b32_openai    k= 60  probe=0.762  mix=0.762  prior=0.752
+clip_b16_openai    k=  1  probe=0.367  mix=0.574  prior=0.571
+clip_b16_openai    k=  2  probe=0.475  mix=0.598  prior=0.606
+clip_b16_openai    k=  4  probe=0.566  mix=0.627  prior=0.646
+clip_b16_openai    k=  8  probe=0.646  mix=0.677  prior=0.687
+clip_b16_openai    k= 16  probe=0.692  mix=0.702  prior=0.708
+clip_b16_openai    k= 32  probe=0.741  mix=0.740  prior=0.746
+clip_b16_openai    k= 60  probe=0.769  mix=0.769  prior=0.776
+clip_l14_openai    k=  1  probe=0.398  mix=0.628  prior=0.623
+clip_l14_openai    k=  2  probe=0.505  mix=0.649  prior=0.660
+clip_l14_openai    k=  4  probe=0.598  mix=0.681  prior=0.694
+clip_l14_openai    k=  8  probe=0.681  mix=0.723  prior=0.732
+clip_l14_openai    k= 16  probe=0.733  mix=0.753  prior=0.760
+clip_l14_openai    k= 32  probe=0.775  mix=0.784  prior=0.788
+clip_l14_openai    k= 60  probe=0.813  mix=0.813  prior=0.815
+clip_b32_laion2b   k=  1  probe=0.416  mix=0.625  prior=0.625
+clip_b32_laion2b   k=  2  probe=0.533  mix=0.649  prior=0.663
+clip_b32_laion2b   k=  4  probe=0.624  mix=0.689  prior=0.696
+clip_b32_laion2b   k=  8  probe=0.697  mix=0.722  prior=0.727
+clip_b32_laion2b   k= 16  probe=0.739  mix=0.750  prior=0.755
+clip_b32_laion2b   k= 32  probe=0.775  mix=0.779  prior=0.780
+clip_b32_laion2b   k= 60  probe=0.795  mix=0.792  prior=0.802
+siglip_b16_webli   k=  1  probe=0.454  mix=0.684  prior=0.687
+siglip_b16_webli   k=  2  probe=0.575  mix=0.705  prior=0.718
+siglip_b16_webli   k=  4  probe=0.660  mix=0.732  prior=0.752
+siglip_b16_webli   k=  8  probe=0.738  mix=0.772  prior=0.790
+siglip_b16_webli   k= 16  probe=0.774  mix=0.790  prior=0.799
+siglip_b16_webli   k= 32  probe=0.810  mix=0.816  prior=0.829
+siglip_b16_webli   k= 60  probe=0.845  mix=0.845  prior=0.851
+convnext_b_in22k   k=  1  probe=0.437
+convnext_b_in22k   k=  2  probe=0.540
+convnext_b_in22k   k=  4  probe=0.625
+convnext_b_in22k   k=  8  probe=0.700
+convnext_b_in22k   k= 16  probe=0.743
+convnext_b_in22k   k= 32  probe=0.779
+convnext_b_in22k   k= 60  probe=0.806
+convnext_t_in1k    k=  1  probe=0.330
+convnext_t_in1k    k=  2  probe=0.427
+convnext_t_in1k    k=  4  probe=0.516
+convnext_t_in1k    k=  8  probe=0.594
+convnext_t_in1k    k= 16  probe=0.642
+convnext_t_in1k    k= 32  probe=0.690
+convnext_t_in1k    k= 60  probe=0.732
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 28490.31it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+{'model': 'clip_b32_openai', 'infer_img_per_s': 1278.3233408796132, 'infer_peak_mem_gb': 0.94498048, 'train_img_per_s': 244.9335715565055, 'train_peak_mem_gb': 2.66886656, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 28916.71it/s]
+{'model': 'clip_b16_openai', 'infer_img_per_s': 347.2204467488004, 'infer_peak_mem_gb': 1.252504064, 'train_img_per_s': 105.8279100597785, 'train_peak_mem_gb': 4.756616704, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+Loading weights:   0%|          | 0/590 [00:00<?, ?it/s]Loading weights:   6%|▋         | 38/590 [00:00<00:01, 365.85it/s]Loading weights:  17%|█▋        | 98/590 [00:00<00:01, 482.66it/s]Loading weights:  33%|███▎      | 195/590 [00:00<00:00, 692.78it/s]Loading weights:  45%|████▍     | 265/590 [00:00<00:00, 635.05it/s]Loading weights:  56%|█████▌    | 330/590 [00:00<00:00, 560.78it/s]Loading weights:  85%|████████▍ | 500/590 [00:00<00:00, 891.72it/s]Loading weights: 100%|██████████| 590/590 [00:00<00:00, 755.83it/s]
+[W1130 11:09:20.653939706 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 69206016 bytes (free: 3997696, total: 15637086208).
+[W1130 11:09:20.654200982 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 69206016 bytes (free: 3997696, total: 15637086208).
+{'model': 'clip_l14_openai', 'infer_img_per_s': 85.36010671290461, 'infer_peak_mem_gb': 3.059063296, 'train_img_per_s': None, 'train_peak_mem_gb': 'OOM at batch 32', 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights:  18%|█▊        | 72/398 [00:00<00:00, 705.00it/s]Loading weights:  36%|███▌      | 143/398 [00:00<00:00, 680.95it/s]Loading weights:  55%|█████▌    | 220/398 [00:00<00:00, 710.44it/s]Loading weights:  74%|███████▍  | 296/398 [00:00<00:00, 724.91it/s]Loading weights:  93%|█████████▎| 369/398 [00:00<00:00, 685.54it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 706.59it/s]
+{'model': 'clip_b32_laion2b', 'infer_img_per_s': 1358.1812306529928, 'infer_peak_mem_gb': 0.954812416, 'train_img_per_s': 329.1518021252116, 'train_peak_mem_gb': 2.551327744, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+[transformers] Model config: bos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49406. This may result in unexpected behavior.
+[transformers] Model config: eos_token_id must be `None` or an integer within the vocabulary (between 0 and 31999), got 49407. This may result in unexpected behavior.
+Loading weights:   0%|          | 0/408 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 62/408 [00:00<00:00, 617.08it/s]Loading weights:  31%|███       | 127/408 [00:00<00:00, 634.07it/s]Loading weights:  49%|████▉     | 199/408 [00:00<00:00, 657.05it/s]Loading weights:  65%|██████▍   | 265/408 [00:00<00:00, 643.54it/s]Loading weights:  82%|████████▏ | 335/408 [00:00<00:00, 662.41it/s]Loading weights:  99%|█████████▊| 402/408 [00:00<00:00, 659.12it/s]Loading weights: 100%|██████████| 408/408 [00:00<00:00, 658.40it/s]
+{'model': 'siglip_b16_webli', 'infer_img_per_s': 334.181647178789, 'infer_peak_mem_gb': 1.404191744, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+{'model': 'convnext_b_in22k', 'infer_img_per_s': 303.1809463501501, 'infer_peak_mem_gb': 1.496324608, 'train_img_per_s': 68.28739261871988, 'train_peak_mem_gb': 6.186735616, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+{'model': 'convnext_t_in1k', 'infer_img_per_s': 656.1666395711036, 'infer_peak_mem_gb': 0.8421248, 'train_img_per_s': 175.69649334516615, 'train_peak_mem_gb': 2.6928768, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 60 --seed 0 --lr 3e-06 --wd 0.1 --epochs 15 --tag clip_b16_openai_k60_s0_lr3e-06 --save_ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 18147.49it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796037118.751781    9646 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796037123.779196    9646 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 88, 'lr': 0.0, 'train_loss': 1.4689, 'train_acc': 0.5845, 'val_acc': 0.6915, 'val_loss': 1.0749}
+{'epoch': 2, 'step': 176, 'lr': 0.0, 'train_loss': 0.8165, 'train_acc': 0.7596, 'val_acc': 0.7543, 'val_loss': 0.8808}
+{'epoch': 3, 'step': 264, 'lr': 0.0, 'train_loss': 0.4672, 'train_acc': 0.8658, 'val_acc': 0.7734, 'val_loss': 0.8406}
+{'epoch': 4, 'step': 352, 'lr': 0.0, 'train_loss': 0.2917, 'train_acc': 0.9119, 'val_acc': 0.7904, 'val_loss': 0.8079}
+{'epoch': 5, 'step': 440, 'lr': 0.0, 'train_loss': 0.1837, 'train_acc': 0.9489, 'val_acc': 0.7947, 'val_loss': 0.7999}
+{'epoch': 6, 'step': 528, 'lr': 0.0, 'train_loss': 0.1069, 'train_acc': 0.973, 'val_acc': 0.7904, 'val_loss': 0.8724}
+{'epoch': 7, 'step': 616, 'lr': 0.0, 'train_loss': 0.0704, 'train_acc': 0.983, 'val_acc': 0.7894, 'val_loss': 0.8595}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.0427, 'train_acc': 0.9901, 'val_acc': 0.784, 'val_loss': 0.8828}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.0338, 'train_acc': 0.9918, 'val_acc': 0.7979, 'val_loss': 0.8997}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0198, 'train_acc': 0.9957, 'val_acc': 0.8043, 'val_loss': 0.9037}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.013, 'train_acc': 0.9982, 'val_acc': 0.8032, 'val_loss': 0.889}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0094, 'train_acc': 0.9975, 'val_acc': 0.8032, 'val_loss': 0.9039}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0071, 'train_acc': 0.9989, 'val_acc': 0.8074, 'val_loss': 0.9057}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.007, 'train_acc': 0.9989, 'val_acc': 0.8074, 'val_loss': 0.9062}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0073, 'train_acc': 0.9989, 'val_acc': 0.8064, 'val_loss': 0.9052}
+{'tag': 'clip_b16_openai_k60_s0_lr3e-06', 'model': 'clip_b16_openai', 'k': 60, 'seed': 0, 'epochs': 15, 'lr': 3e-06, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': True, 'prompt_set': 'describe8', 'n_train': 2820, 'best_epoch': 13, 'val_acc': 0.8074468374252319, 'test_acc': 0.8106383085250854, 'test_loss': 0.8798499703407288, 'train_time_s': 407.99114053599897, 'train_img_per_s': 103.53165988973961, 'peak_mem_gb': 4.477183488, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 60 --seed 0 --lr 1e-05 --wd 0.1 --epochs 15 --tag clip_b16_openai_k60_s0_lr1e-05 --save_ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13938.17it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796037677.953408   12427 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796037682.165214   12427 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 88, 'lr': 0.0, 'train_loss': 1.34, 'train_acc': 0.6207, 'val_acc': 0.7511, 'val_loss': 0.9345}
+{'epoch': 2, 'step': 176, 'lr': 0.0, 'train_loss': 0.725, 'train_acc': 0.7887, 'val_acc': 0.7606, 'val_loss': 0.8871}
+{'epoch': 3, 'step': 264, 'lr': 0.0, 'train_loss': 0.4247, 'train_acc': 0.8661, 'val_acc': 0.7511, 'val_loss': 0.9201}
+{'epoch': 4, 'step': 352, 'lr': 0.0, 'train_loss': 0.2619, 'train_acc': 0.9123, 'val_acc': 0.7628, 'val_loss': 0.9558}
+{'epoch': 5, 'step': 440, 'lr': 0.0, 'train_loss': 0.1869, 'train_acc': 0.9478, 'val_acc': 0.7851, 'val_loss': 0.9273}
+{'epoch': 6, 'step': 528, 'lr': 0.0, 'train_loss': 0.1135, 'train_acc': 0.9616, 'val_acc': 0.7787, 'val_loss': 0.9994}
+{'epoch': 7, 'step': 616, 'lr': 0.0, 'train_loss': 0.0712, 'train_acc': 0.979, 'val_acc': 0.7915, 'val_loss': 1.0052}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.0417, 'train_acc': 0.9911, 'val_acc': 0.7968, 'val_loss': 1.0244}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.0297, 'train_acc': 0.9911, 'val_acc': 0.7809, 'val_loss': 1.0775}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0168, 'train_acc': 0.9964, 'val_acc': 0.7947, 'val_loss': 1.1159}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.0047, 'train_acc': 0.9986, 'val_acc': 0.8074, 'val_loss': 1.0783}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.003, 'train_acc': 0.9989, 'val_acc': 0.8064, 'val_loss': 1.0675}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0022, 'train_acc': 0.9996, 'val_acc': 0.817, 'val_loss': 1.0732}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.0044, 'train_acc': 0.9989, 'val_acc': 0.8191, 'val_loss': 1.0648}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0024, 'train_acc': 0.9993, 'val_acc': 0.8202, 'val_loss': 1.0637}
+{'tag': 'clip_b16_openai_k60_s0_lr1e-05', 'model': 'clip_b16_openai', 'k': 60, 'seed': 0, 'epochs': 15, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': True, 'prompt_set': 'describe8', 'n_train': 2820, 'best_epoch': 15, 'val_acc': 0.8202127814292908, 'test_acc': 0.8090425729751587, 'test_loss': 1.0662758350372314, 'train_time_s': 406.9867203139993, 'train_img_per_s': 103.7871701745229, 'peak_mem_gb': 4.477183488, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 60 --seed 0 --lr 3e-05 --wd 0.1 --epochs 15 --tag clip_b16_openai_k60_s0_lr3e-05 --save_ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13559.47it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796038222.752481   14863 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796038225.660071   14863 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 88, 'lr': 0.0, 'train_loss': 1.4612, 'train_acc': 0.5962, 'val_acc': 0.6085, 'val_loss': 1.3188}
+{'epoch': 2, 'step': 176, 'lr': 0.0, 'train_loss': 1.0351, 'train_acc': 0.7045, 'val_acc': 0.6723, 'val_loss': 1.1664}
+{'epoch': 3, 'step': 264, 'lr': 0.0, 'train_loss': 0.7528, 'train_acc': 0.7749, 'val_acc': 0.7, 'val_loss': 1.0767}
+{'epoch': 4, 'step': 352, 'lr': 0.0, 'train_loss': 0.5138, 'train_acc': 0.8324, 'val_acc': 0.6957, 'val_loss': 1.1738}
+{'epoch': 5, 'step': 440, 'lr': 0.0, 'train_loss': 0.4271, 'train_acc': 0.8658, 'val_acc': 0.7011, 'val_loss': 1.1726}
+{'epoch': 6, 'step': 528, 'lr': 0.0, 'train_loss': 0.2847, 'train_acc': 0.9084, 'val_acc': 0.7138, 'val_loss': 1.1994}
+{'epoch': 7, 'step': 616, 'lr': 0.0, 'train_loss': 0.2094, 'train_acc': 0.9368, 'val_acc': 0.7223, 'val_loss': 1.3074}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.1264, 'train_acc': 0.9616, 'val_acc': 0.7085, 'val_loss': 1.4428}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.0847, 'train_acc': 0.9741, 'val_acc': 0.733, 'val_loss': 1.4642}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0487, 'train_acc': 0.9833, 'val_acc': 0.7202, 'val_loss': 1.6003}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.0146, 'train_acc': 0.9957, 'val_acc': 0.7457, 'val_loss': 1.502}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0119, 'train_acc': 0.9972, 'val_acc': 0.7553, 'val_loss': 1.4939}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0028, 'train_acc': 0.9993, 'val_acc': 0.7447, 'val_loss': 1.482}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.0016, 'train_acc': 0.9996, 'val_acc': 0.7543, 'val_loss': 1.4927}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0008, 'train_acc': 0.9996, 'val_acc': 0.7521, 'val_loss': 1.4899}
+{'tag': 'clip_b16_openai_k60_s0_lr3e-05', 'model': 'clip_b16_openai', 'k': 60, 'seed': 0, 'epochs': 15, 'lr': 3e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': True, 'prompt_set': 'describe8', 'n_train': 2820, 'best_epoch': 12, 'val_acc': 0.7553191781044006, 'test_acc': 0.7728723287582397, 'test_loss': 1.4462167024612427, 'train_time_s': 405.664599395001, 'train_img_per_s': 104.12542791014, 'peak_mem_gb': 4.477183488, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+== clip_b16_openai: val acc by lr {3e-06: 0.8074, 1e-05: 0.8202, 3e-05: 0.7553} -> lr 1e-05
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 60 --seed 1 --lr 1e-05 --wd 0.1 --epochs 15 --tag clip_b16_openai_k60_s1_lr1e-05
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13911.11it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796038765.187026   17256 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796038767.533654   17256 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 88, 'lr': 0.0, 'train_loss': 1.347, 'train_acc': 0.6126, 'val_acc': 0.7149, 'val_loss': 0.9658}
+{'epoch': 2, 'step': 176, 'lr': 0.0, 'train_loss': 0.7169, 'train_acc': 0.7809, 'val_acc': 0.766, 'val_loss': 0.827}
+{'epoch': 3, 'step': 264, 'lr': 0.0, 'train_loss': 0.3946, 'train_acc': 0.8796, 'val_acc': 0.7809, 'val_loss': 0.8784}
+{'epoch': 4, 'step': 352, 'lr': 0.0, 'train_loss': 0.2685, 'train_acc': 0.9134, 'val_acc': 0.7585, 'val_loss': 0.9569}
+{'epoch': 5, 'step': 440, 'lr': 0.0, 'train_loss': 0.1715, 'train_acc': 0.9457, 'val_acc': 0.7777, 'val_loss': 0.9466}
+{'epoch': 6, 'step': 528, 'lr': 0.0, 'train_loss': 0.1311, 'train_acc': 0.9549, 'val_acc': 0.7787, 'val_loss': 0.9558}
+{'epoch': 7, 'step': 616, 'lr': 0.0, 'train_loss': 0.0814, 'train_acc': 0.9748, 'val_acc': 0.7968, 'val_loss': 0.9333}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.0497, 'train_acc': 0.9854, 'val_acc': 0.8043, 'val_loss': 1.0062}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.0282, 'train_acc': 0.9918, 'val_acc': 0.8053, 'val_loss': 0.9975}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0169, 'train_acc': 0.9947, 'val_acc': 0.8053, 'val_loss': 0.9963}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.0055, 'train_acc': 0.9982, 'val_acc': 0.8032, 'val_loss': 1.0152}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0021, 'train_acc': 0.9996, 'val_acc': 0.8128, 'val_loss': 0.9777}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0016, 'train_acc': 0.9989, 'val_acc': 0.816, 'val_loss': 0.9784}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.002, 'train_acc': 0.9993, 'val_acc': 0.816, 'val_loss': 0.9752}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0028, 'train_acc': 0.9989, 'val_acc': 0.817, 'val_loss': 0.975}
+{'tag': 'clip_b16_openai_k60_s1_lr1e-05', 'model': 'clip_b16_openai', 'k': 60, 'seed': 1, 'epochs': 15, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'prompt_set': 'describe8', 'n_train': 2820, 'best_epoch': 15, 'val_acc': 0.8170212507247925, 'test_acc': 0.8207446932792664, 'test_loss': 0.9805228114128113, 'train_time_s': 406.4216039669991, 'train_img_per_s': 103.93148294210717, 'peak_mem_gb': 4.477183488, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 60 --seed 2 --lr 1e-05 --wd 0.1 --epochs 15 --tag clip_b16_openai_k60_s2_lr1e-05
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 14183.19it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796039323.537402   19731 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796039330.482580   19731 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 88, 'lr': 0.0, 'train_loss': 1.3504, 'train_acc': 0.619, 'val_acc': 0.7245, 'val_loss': 1.0371}
+{'epoch': 2, 'step': 176, 'lr': 0.0, 'train_loss': 0.7632, 'train_acc': 0.777, 'val_acc': 0.734, 'val_loss': 0.9255}
+{'epoch': 3, 'step': 264, 'lr': 0.0, 'train_loss': 0.4482, 'train_acc': 0.8619, 'val_acc': 0.7511, 'val_loss': 0.9464}
+{'epoch': 4, 'step': 352, 'lr': 0.0, 'train_loss': 0.2762, 'train_acc': 0.9137, 'val_acc': 0.7723, 'val_loss': 0.9063}
+{'epoch': 5, 'step': 440, 'lr': 0.0, 'train_loss': 0.199, 'train_acc': 0.9368, 'val_acc': 0.7649, 'val_loss': 0.9707}
+{'epoch': 6, 'step': 528, 'lr': 0.0, 'train_loss': 0.0992, 'train_acc': 0.9709, 'val_acc': 0.767, 'val_loss': 1.0442}
+{'epoch': 7, 'step': 616, 'lr': 0.0, 'train_loss': 0.1035, 'train_acc': 0.9716, 'val_acc': 0.7745, 'val_loss': 1.0431}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.0535, 'train_acc': 0.9837, 'val_acc': 0.7819, 'val_loss': 1.1049}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.0294, 'train_acc': 0.9904, 'val_acc': 0.7947, 'val_loss': 1.0756}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0162, 'train_acc': 0.9947, 'val_acc': 0.8064, 'val_loss': 1.0576}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.0077, 'train_acc': 0.9986, 'val_acc': 0.8074, 'val_loss': 1.0076}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0032, 'train_acc': 0.9993, 'val_acc': 0.816, 'val_loss': 0.9951}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0012, 'train_acc': 0.9996, 'val_acc': 0.816, 'val_loss': 1.0189}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.001, 'train_acc': 0.9996, 'val_acc': 0.817, 'val_loss': 1.0094}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0005, 'train_acc': 1.0, 'val_acc': 0.8181, 'val_loss': 1.0087}
+{'tag': 'clip_b16_openai_k60_s2_lr1e-05', 'model': 'clip_b16_openai', 'k': 60, 'seed': 2, 'epochs': 15, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'prompt_set': 'describe8', 'n_train': 2820, 'best_epoch': 15, 'val_acc': 0.8180851340293884, 'test_acc': 0.8154255151748657, 'test_loss': 1.0217576026916504, 'train_time_s': 597.3973582549997, 'train_img_per_s': 70.70670704568099, 'peak_mem_gb': 4.475463168, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 4 --seed 0 --lr 1e-05 --wd 0.1 --epochs 60 --tag clip_b16_openai_k4_s0_lr1e-05
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 21286.00it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796040109.196316   23112 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796040114.114441   23112 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 5, 'lr': 0.0, 'train_loss': 1.8881, 'train_acc': 0.5}
+{'epoch': 2, 'step': 10, 'lr': 0.0, 'train_loss': 1.6036, 'train_acc': 0.5813}
+{'epoch': 3, 'step': 15, 'lr': 0.0, 'train_loss': 1.0114, 'train_acc': 0.725}
+{'epoch': 4, 'step': 20, 'lr': 0.0, 'train_loss': 0.4946, 'train_acc': 0.8875, 'val_acc': 0.6309, 'val_loss': 1.3477}
+{'epoch': 5, 'step': 25, 'lr': 0.0, 'train_loss': 0.2439, 'train_acc': 0.9625}
+{'epoch': 6, 'step': 30, 'lr': 0.0, 'train_loss': 0.0825, 'train_acc': 0.9938}
+{'epoch': 7, 'step': 35, 'lr': 0.0, 'train_loss': 0.0418, 'train_acc': 0.9938}
+{'epoch': 8, 'step': 40, 'lr': 0.0, 'train_loss': 0.0122, 'train_acc': 1.0, 'val_acc': 0.6394, 'val_loss': 1.5105}
+{'epoch': 9, 'step': 45, 'lr': 0.0, 'train_loss': 0.0048, 'train_acc': 1.0}
+{'epoch': 10, 'step': 50, 'lr': 0.0, 'train_loss': 0.0062, 'train_acc': 1.0}
+{'epoch': 11, 'step': 55, 'lr': 0.0, 'train_loss': 0.0339, 'train_acc': 0.9875}
+{'epoch': 12, 'step': 60, 'lr': 0.0, 'train_loss': 0.0382, 'train_acc': 0.9938, 'val_acc': 0.6585, 'val_loss': 1.7714}
+{'epoch': 13, 'step': 65, 'lr': 0.0, 'train_loss': 0.012, 'train_acc': 0.9938}
+{'epoch': 14, 'step': 70, 'lr': 0.0, 'train_loss': 0.0018, 'train_acc': 1.0}
+{'epoch': 15, 'step': 75, 'lr': 0.0, 'train_loss': 0.0011, 'train_acc': 1.0}
+{'epoch': 16, 'step': 80, 'lr': 0.0, 'train_loss': 0.0257, 'train_acc': 0.9938, 'val_acc': 0.6287, 'val_loss': 1.9209}
+{'epoch': 17, 'step': 85, 'lr': 0.0, 'train_loss': 0.0018, 'train_acc': 1.0}
+{'epoch': 18, 'step': 90, 'lr': 0.0, 'train_loss': 0.0005, 'train_acc': 1.0}
+{'epoch': 19, 'step': 95, 'lr': 0.0, 'train_loss': 0.0007, 'train_acc': 1.0}
+{'epoch': 20, 'step': 100, 'lr': 0.0, 'train_loss': 0.0007, 'train_acc': 1.0, 'val_acc': 0.6277, 'val_loss': 2.1285}
+{'epoch': 21, 'step': 105, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0}
+{'epoch': 22, 'step': 110, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 23, 'step': 115, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 24, 'step': 120, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.6287, 'val_loss': 2.0284}
+{'epoch': 25, 'step': 125, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 26, 'step': 130, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 27, 'step': 135, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0}
+{'epoch': 28, 'step': 140, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.634, 'val_loss': 2.0066}
+{'epoch': 29, 'step': 145, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 30, 'step': 150, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 31, 'step': 155, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 32, 'step': 160, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6351, 'val_loss': 2.0184}
+{'epoch': 33, 'step': 165, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 34, 'step': 170, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 35, 'step': 175, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 36, 'step': 180, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6394, 'val_loss': 2.0085}
+{'epoch': 37, 'step': 185, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 38, 'step': 190, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 39, 'step': 195, 'lr': 0.0, 'train_loss': 0.0026, 'train_acc': 1.0}
+{'epoch': 40, 'step': 200, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6277, 'val_loss': 2.0364}
+{'epoch': 41, 'step': 205, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 42, 'step': 210, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 43, 'step': 215, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 44, 'step': 220, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6287, 'val_loss': 2.0498}
+{'epoch': 45, 'step': 225, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 46, 'step': 230, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 47, 'step': 235, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 48, 'step': 240, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6266, 'val_loss': 2.046}
+{'epoch': 49, 'step': 245, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 50, 'step': 250, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 51, 'step': 255, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 52, 'step': 260, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6287, 'val_loss': 2.0429}
+{'epoch': 53, 'step': 265, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 54, 'step': 270, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 55, 'step': 275, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 56, 'step': 280, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6287, 'val_loss': 2.042}
+{'epoch': 57, 'step': 285, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 58, 'step': 290, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 59, 'step': 295, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 60, 'step': 300, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6287, 'val_loss': 2.0419}
+{'tag': 'clip_b16_openai_k4_s0_lr1e-05', 'model': 'clip_b16_openai', 'k': 4, 'seed': 0, 'epochs': 60, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'prompt_set': 'describe8', 'n_train': 188, 'best_epoch': 12, 'val_acc': 0.6585106253623962, 'test_acc': 0.6521276831626892, 'test_loss': 1.6782748699188232, 'train_time_s': 105.15164688399545, 'train_img_per_s': 91.29671559581786, 'peak_mem_gb': 4.475463168, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 4 --seed 1 --lr 1e-05 --wd 0.1 --epochs 60 --tag clip_b16_openai_k4_s1_lr1e-05
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13598.79it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796040347.036326   24339 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796040349.371647   24339 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 5, 'lr': 0.0, 'train_loss': 1.8997, 'train_acc': 0.5}
+{'epoch': 2, 'step': 10, 'lr': 0.0, 'train_loss': 1.6749, 'train_acc': 0.5437}
+{'epoch': 3, 'step': 15, 'lr': 0.0, 'train_loss': 1.0695, 'train_acc': 0.7125}
+{'epoch': 4, 'step': 20, 'lr': 0.0, 'train_loss': 0.4982, 'train_acc': 0.85, 'val_acc': 0.616, 'val_loss': 1.4211}
+{'epoch': 5, 'step': 25, 'lr': 0.0, 'train_loss': 0.2038, 'train_acc': 0.9688}
+{'epoch': 6, 'step': 30, 'lr': 0.0, 'train_loss': 0.086, 'train_acc': 0.9938}
+{'epoch': 7, 'step': 35, 'lr': 0.0, 'train_loss': 0.0267, 'train_acc': 0.9938}
+{'epoch': 8, 'step': 40, 'lr': 0.0, 'train_loss': 0.0362, 'train_acc': 0.9938, 'val_acc': 0.6223, 'val_loss': 1.7172}
+{'epoch': 9, 'step': 45, 'lr': 0.0, 'train_loss': 0.0151, 'train_acc': 1.0}
+{'epoch': 10, 'step': 50, 'lr': 0.0, 'train_loss': 0.0072, 'train_acc': 1.0}
+{'epoch': 11, 'step': 55, 'lr': 0.0, 'train_loss': 0.0026, 'train_acc': 1.0}
+{'epoch': 12, 'step': 60, 'lr': 0.0, 'train_loss': 0.0041, 'train_acc': 1.0, 'val_acc': 0.6468, 'val_loss': 1.8236}
+{'epoch': 13, 'step': 65, 'lr': 0.0, 'train_loss': 0.004, 'train_acc': 1.0}
+{'epoch': 14, 'step': 70, 'lr': 0.0, 'train_loss': 0.0071, 'train_acc': 1.0}
+{'epoch': 15, 'step': 75, 'lr': 0.0, 'train_loss': 0.0035, 'train_acc': 1.0}
+{'epoch': 16, 'step': 80, 'lr': 0.0, 'train_loss': 0.0136, 'train_acc': 0.9938, 'val_acc': 0.6234, 'val_loss': 2.1666}
+{'epoch': 17, 'step': 85, 'lr': 0.0, 'train_loss': 0.0062, 'train_acc': 1.0}
+{'epoch': 18, 'step': 90, 'lr': 0.0, 'train_loss': 0.0027, 'train_acc': 1.0}
+{'epoch': 19, 'step': 95, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0}
+{'epoch': 20, 'step': 100, 'lr': 0.0, 'train_loss': 0.0012, 'train_acc': 1.0, 'val_acc': 0.6277, 'val_loss': 2.1009}
+{'epoch': 21, 'step': 105, 'lr': 0.0, 'train_loss': 0.0004, 'train_acc': 1.0}
+{'epoch': 22, 'step': 110, 'lr': 0.0, 'train_loss': 0.0783, 'train_acc': 0.9938}
+{'epoch': 23, 'step': 115, 'lr': 0.0, 'train_loss': 0.0014, 'train_acc': 1.0}
+{'epoch': 24, 'step': 120, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0, 'val_acc': 0.6234, 'val_loss': 2.2522}
+{'epoch': 25, 'step': 125, 'lr': 0.0, 'train_loss': 0.0061, 'train_acc': 0.9938}
+{'epoch': 26, 'step': 130, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 27, 'step': 135, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 28, 'step': 140, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.6426, 'val_loss': 2.1824}
+{'epoch': 29, 'step': 145, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 30, 'step': 150, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 31, 'step': 155, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 32, 'step': 160, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.6447, 'val_loss': 2.1485}
+{'epoch': 33, 'step': 165, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 34, 'step': 170, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 35, 'step': 175, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 36, 'step': 180, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.6479, 'val_loss': 2.1098}
+{'epoch': 37, 'step': 185, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 38, 'step': 190, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 39, 'step': 195, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 40, 'step': 200, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6457, 'val_loss': 2.0697}
+{'epoch': 41, 'step': 205, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 42, 'step': 210, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 43, 'step': 215, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 44, 'step': 220, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6447, 'val_loss': 2.0694}
+{'epoch': 45, 'step': 225, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 46, 'step': 230, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 47, 'step': 235, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 48, 'step': 240, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6457, 'val_loss': 2.0726}
+{'epoch': 49, 'step': 245, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 50, 'step': 250, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 51, 'step': 255, 'lr': 0.0, 'train_loss': 0.0006, 'train_acc': 1.0}
+{'epoch': 52, 'step': 260, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6468, 'val_loss': 2.0656}
+{'epoch': 53, 'step': 265, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 54, 'step': 270, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 55, 'step': 275, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 56, 'step': 280, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6489, 'val_loss': 2.0653}
+{'epoch': 57, 'step': 285, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 58, 'step': 290, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 59, 'step': 295, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 60, 'step': 300, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.65, 'val_loss': 2.0656}
+{'tag': 'clip_b16_openai_k4_s1_lr1e-05', 'model': 'clip_b16_openai', 'k': 4, 'seed': 1, 'epochs': 60, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'prompt_set': 'describe8', 'n_train': 188, 'best_epoch': 60, 'val_acc': 0.6499999761581421, 'test_acc': 0.6452127695083618, 'test_loss': 2.0473268032073975, 'train_time_s': 104.59169624300011, 'train_img_per_s': 91.78548914338396, 'peak_mem_gb': 4.475463168, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 4 --seed 2 --lr 1e-05 --wd 0.1 --epochs 60 --tag clip_b16_openai_k4_s2_lr1e-05
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 14698.84it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796040576.624641   25475 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796040579.323720   25475 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 5, 'lr': 0.0, 'train_loss': 1.7799, 'train_acc': 0.5375}
+{'epoch': 2, 'step': 10, 'lr': 0.0, 'train_loss': 1.6801, 'train_acc': 0.5875}
+{'epoch': 3, 'step': 15, 'lr': 0.0, 'train_loss': 0.8725, 'train_acc': 0.7625}
+{'epoch': 4, 'step': 20, 'lr': 0.0, 'train_loss': 0.4617, 'train_acc': 0.8938, 'val_acc': 0.6319, 'val_loss': 1.3706}
+{'epoch': 5, 'step': 25, 'lr': 0.0, 'train_loss': 0.2497, 'train_acc': 0.9437}
+{'epoch': 6, 'step': 30, 'lr': 0.0, 'train_loss': 0.092, 'train_acc': 0.9875}
+{'epoch': 7, 'step': 35, 'lr': 0.0, 'train_loss': 0.0421, 'train_acc': 0.9938}
+{'epoch': 8, 'step': 40, 'lr': 0.0, 'train_loss': 0.0138, 'train_acc': 1.0, 'val_acc': 0.65, 'val_loss': 1.5778}
+{'epoch': 9, 'step': 45, 'lr': 0.0, 'train_loss': 0.0085, 'train_acc': 1.0}
+{'epoch': 10, 'step': 50, 'lr': 0.0, 'train_loss': 0.0938, 'train_acc': 0.9812}
+{'epoch': 11, 'step': 55, 'lr': 0.0, 'train_loss': 0.0016, 'train_acc': 1.0}
+{'epoch': 12, 'step': 60, 'lr': 0.0, 'train_loss': 0.099, 'train_acc': 0.9938, 'val_acc': 0.6351, 'val_loss': 1.877}
+{'epoch': 13, 'step': 65, 'lr': 0.0, 'train_loss': 0.0131, 'train_acc': 0.9938}
+{'epoch': 14, 'step': 70, 'lr': 0.0, 'train_loss': 0.0513, 'train_acc': 0.9875}
+{'epoch': 15, 'step': 75, 'lr': 0.0, 'train_loss': 0.0085, 'train_acc': 0.9938}
+{'epoch': 16, 'step': 80, 'lr': 0.0, 'train_loss': 0.0222, 'train_acc': 0.9938, 'val_acc': 0.6372, 'val_loss': 2.0804}
+{'epoch': 17, 'step': 85, 'lr': 0.0, 'train_loss': 0.0091, 'train_acc': 0.9938}
+{'epoch': 18, 'step': 90, 'lr': 0.0, 'train_loss': 0.0296, 'train_acc': 0.9938}
+{'epoch': 19, 'step': 95, 'lr': 0.0, 'train_loss': 0.0005, 'train_acc': 1.0}
+{'epoch': 20, 'step': 100, 'lr': 0.0, 'train_loss': 0.0058, 'train_acc': 0.9938, 'val_acc': 0.6511, 'val_loss': 1.961}
+{'epoch': 21, 'step': 105, 'lr': 0.0, 'train_loss': 0.0013, 'train_acc': 1.0}
+{'epoch': 22, 'step': 110, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 23, 'step': 115, 'lr': 0.0, 'train_loss': 0.0147, 'train_acc': 0.9938}
+{'epoch': 24, 'step': 120, 'lr': 0.0, 'train_loss': 0.0032, 'train_acc': 1.0, 'val_acc': 0.6521, 'val_loss': 1.9834}
+{'epoch': 25, 'step': 125, 'lr': 0.0, 'train_loss': 0.0005, 'train_acc': 1.0}
+{'epoch': 26, 'step': 130, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 27, 'step': 135, 'lr': 0.0, 'train_loss': 0.0004, 'train_acc': 1.0}
+{'epoch': 28, 'step': 140, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0, 'val_acc': 0.6468, 'val_loss': 2.0974}
+{'epoch': 29, 'step': 145, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 30, 'step': 150, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 31, 'step': 155, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 32, 'step': 160, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6606, 'val_loss': 2.0807}
+{'epoch': 33, 'step': 165, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 34, 'step': 170, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 35, 'step': 175, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 36, 'step': 180, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.666, 'val_loss': 2.0647}
+{'epoch': 37, 'step': 185, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 38, 'step': 190, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 39, 'step': 195, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 40, 'step': 200, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6649, 'val_loss': 2.0555}
+{'epoch': 41, 'step': 205, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 42, 'step': 210, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 43, 'step': 215, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 44, 'step': 220, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.667, 'val_loss': 2.0532}
+{'epoch': 45, 'step': 225, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 46, 'step': 230, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 47, 'step': 235, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 48, 'step': 240, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.6638, 'val_loss': 2.0451}
+{'epoch': 49, 'step': 245, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 50, 'step': 250, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0}
+{'epoch': 51, 'step': 255, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 52, 'step': 260, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6628, 'val_loss': 2.035}
+{'epoch': 53, 'step': 265, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 54, 'step': 270, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 55, 'step': 275, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 56, 'step': 280, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6628, 'val_loss': 2.0343}
+{'epoch': 57, 'step': 285, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 58, 'step': 290, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 59, 'step': 295, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0}
+{'epoch': 60, 'step': 300, 'lr': 0.0, 'train_loss': 0.0, 'train_acc': 1.0, 'val_acc': 0.6628, 'val_loss': 2.0346}
+{'tag': 'clip_b16_openai_k4_s2_lr1e-05', 'model': 'clip_b16_openai', 'k': 4, 'seed': 2, 'epochs': 60, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'prompt_set': 'describe8', 'n_train': 188, 'best_epoch': 44, 'val_acc': 0.6670212745666504, 'test_acc': 0.6489361524581909, 'test_loss': 1.862695336341858, 'train_time_s': 104.5490695260005, 'train_img_per_s': 91.82291189700697, 'peak_mem_gb': 4.475463168, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 16 --seed 0 --lr 1e-05 --wd 0.1 --epochs 30 --tag clip_b16_openai_k16_s0_lr1e-05
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 18448.11it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796040807.739772   26603 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796040809.944159   26603 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 23, 'lr': 0.0, 'train_loss': 1.6996, 'train_acc': 0.519}
+{'epoch': 2, 'step': 46, 'lr': 0.0, 'train_loss': 0.9548, 'train_acc': 0.7065, 'val_acc': 0.6819, 'val_loss': 1.1957}
+{'epoch': 3, 'step': 69, 'lr': 0.0, 'train_loss': 0.4693, 'train_acc': 0.8451}
+{'epoch': 4, 'step': 92, 'lr': 0.0, 'train_loss': 0.2485, 'train_acc': 0.9293, 'val_acc': 0.6894, 'val_loss': 1.2926}
+{'epoch': 5, 'step': 115, 'lr': 0.0, 'train_loss': 0.1304, 'train_acc': 0.9647}
+{'epoch': 6, 'step': 138, 'lr': 0.0, 'train_loss': 0.1174, 'train_acc': 0.9633, 'val_acc': 0.7085, 'val_loss': 1.4129}
+{'epoch': 7, 'step': 161, 'lr': 0.0, 'train_loss': 0.0972, 'train_acc': 0.9742}
+{'epoch': 8, 'step': 184, 'lr': 0.0, 'train_loss': 0.0621, 'train_acc': 0.9755, 'val_acc': 0.6968, 'val_loss': 1.528}
+{'epoch': 9, 'step': 207, 'lr': 0.0, 'train_loss': 0.0433, 'train_acc': 0.9864}
+{'epoch': 10, 'step': 230, 'lr': 0.0, 'train_loss': 0.0337, 'train_acc': 0.9905, 'val_acc': 0.7117, 'val_loss': 1.5992}
+{'epoch': 11, 'step': 253, 'lr': 0.0, 'train_loss': 0.0667, 'train_acc': 0.9851}
+{'epoch': 12, 'step': 276, 'lr': 0.0, 'train_loss': 0.0224, 'train_acc': 0.9918, 'val_acc': 0.6862, 'val_loss': 1.6913}
+{'epoch': 13, 'step': 299, 'lr': 0.0, 'train_loss': 0.028, 'train_acc': 0.9905}
+{'epoch': 14, 'step': 322, 'lr': 0.0, 'train_loss': 0.0205, 'train_acc': 0.9986, 'val_acc': 0.7277, 'val_loss': 1.7191}
+{'epoch': 15, 'step': 345, 'lr': 0.0, 'train_loss': 0.0067, 'train_acc': 0.9986}
+{'epoch': 16, 'step': 368, 'lr': 0.0, 'train_loss': 0.0086, 'train_acc': 0.9973, 'val_acc': 0.7117, 'val_loss': 1.7434}
+{'epoch': 17, 'step': 391, 'lr': 0.0, 'train_loss': 0.0015, 'train_acc': 1.0}
+{'epoch': 18, 'step': 414, 'lr': 0.0, 'train_loss': 0.0007, 'train_acc': 1.0, 'val_acc': 0.7202, 'val_loss': 1.6765}
+{'epoch': 19, 'step': 437, 'lr': 0.0, 'train_loss': 0.0034, 'train_acc': 0.9986}
+{'epoch': 20, 'step': 460, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0, 'val_acc': 0.7319, 'val_loss': 1.628}
+{'epoch': 21, 'step': 483, 'lr': 0.0, 'train_loss': 0.002, 'train_acc': 0.9986}
+{'epoch': 22, 'step': 506, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.733, 'val_loss': 1.6317}
+{'epoch': 23, 'step': 529, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 24, 'step': 552, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7287, 'val_loss': 1.6314}
+{'epoch': 25, 'step': 575, 'lr': 0.0, 'train_loss': 0.0044, 'train_acc': 0.9986}
+{'epoch': 26, 'step': 598, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7309, 'val_loss': 1.6353}
+{'epoch': 27, 'step': 621, 'lr': 0.0, 'train_loss': 0.0027, 'train_acc': 0.9986}
+{'epoch': 28, 'step': 644, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7319, 'val_loss': 1.6349}
+{'epoch': 29, 'step': 667, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 30, 'step': 690, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7319, 'val_loss': 1.6349}
+{'tag': 'clip_b16_openai_k16_s0_lr1e-05', 'model': 'clip_b16_openai', 'k': 16, 'seed': 0, 'epochs': 30, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'prompt_set': 'describe8', 'n_train': 752, 'best_epoch': 22, 'val_acc': 0.7329787015914917, 'test_acc': 0.7377659678459167, 'test_loss': 1.4729920625686646, 'train_time_s': 217.79273774200283, 'train_img_per_s': 101.38079087906024, 'peak_mem_gb': 4.475463168, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 16 --seed 1 --lr 1e-05 --wd 0.1 --epochs 30 --tag clip_b16_openai_k16_s1_lr1e-05
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 13730.44it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796041148.570150   28176 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796041150.741820   28176 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 23, 'lr': 0.0, 'train_loss': 1.5912, 'train_acc': 0.572}
+{'epoch': 2, 'step': 46, 'lr': 0.0, 'train_loss': 0.885, 'train_acc': 0.7405, 'val_acc': 0.683, 'val_loss': 1.2594}
+{'epoch': 3, 'step': 69, 'lr': 0.0, 'train_loss': 0.3898, 'train_acc': 0.8791}
+{'epoch': 4, 'step': 92, 'lr': 0.0, 'train_loss': 0.2054, 'train_acc': 0.9429, 'val_acc': 0.7106, 'val_loss': 1.2245}
+{'epoch': 5, 'step': 115, 'lr': 0.0, 'train_loss': 0.1805, 'train_acc': 0.9538}
+{'epoch': 6, 'step': 138, 'lr': 0.0, 'train_loss': 0.1164, 'train_acc': 0.962, 'val_acc': 0.6957, 'val_loss': 1.3909}
+{'epoch': 7, 'step': 161, 'lr': 0.0, 'train_loss': 0.0697, 'train_acc': 0.9864}
+{'epoch': 8, 'step': 184, 'lr': 0.0, 'train_loss': 0.0896, 'train_acc': 0.9715, 'val_acc': 0.6915, 'val_loss': 1.5038}
+{'epoch': 9, 'step': 207, 'lr': 0.0, 'train_loss': 0.0631, 'train_acc': 0.9837}
+{'epoch': 10, 'step': 230, 'lr': 0.0, 'train_loss': 0.0342, 'train_acc': 0.9918, 'val_acc': 0.6957, 'val_loss': 1.6709}
+{'epoch': 11, 'step': 253, 'lr': 0.0, 'train_loss': 0.0152, 'train_acc': 0.9946}
+{'epoch': 12, 'step': 276, 'lr': 0.0, 'train_loss': 0.0201, 'train_acc': 0.9918, 'val_acc': 0.7021, 'val_loss': 1.698}
+{'epoch': 13, 'step': 299, 'lr': 0.0, 'train_loss': 0.0408, 'train_acc': 0.9959}
+{'epoch': 14, 'step': 322, 'lr': 0.0, 'train_loss': 0.0213, 'train_acc': 0.9918, 'val_acc': 0.7021, 'val_loss': 1.7552}
+{'epoch': 15, 'step': 345, 'lr': 0.0, 'train_loss': 0.0067, 'train_acc': 0.9959}
+{'epoch': 16, 'step': 368, 'lr': 0.0, 'train_loss': 0.0044, 'train_acc': 0.9986, 'val_acc': 0.7181, 'val_loss': 1.7623}
+{'epoch': 17, 'step': 391, 'lr': 0.0, 'train_loss': 0.0016, 'train_acc': 0.9986}
+{'epoch': 18, 'step': 414, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0, 'val_acc': 0.717, 'val_loss': 1.8247}
+{'epoch': 19, 'step': 437, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 20, 'step': 460, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7319, 'val_loss': 1.7735}
+{'epoch': 21, 'step': 483, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 22, 'step': 506, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7309, 'val_loss': 1.7563}
+{'epoch': 23, 'step': 529, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 24, 'step': 552, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7309, 'val_loss': 1.7548}
+{'epoch': 25, 'step': 575, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 26, 'step': 598, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7351, 'val_loss': 1.7465}
+{'epoch': 27, 'step': 621, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 28, 'step': 644, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0, 'val_acc': 0.7351, 'val_loss': 1.7458}
+{'epoch': 29, 'step': 667, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 30, 'step': 690, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7362, 'val_loss': 1.745}
+{'tag': 'clip_b16_openai_k16_s1_lr1e-05', 'model': 'clip_b16_openai', 'k': 16, 'seed': 1, 'epochs': 30, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'prompt_set': 'describe8', 'n_train': 752, 'best_epoch': 30, 'val_acc': 0.73617023229599, 'test_acc': 0.7292553186416626, 'test_loss': 1.6330338716506958, 'train_time_s': 217.30622848099756, 'train_img_per_s': 101.60776409559193, 'peak_mem_gb': 4.475463168, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model clip_b16_openai --k 16 --seed 2 --lr 1e-05 --wd 0.1 --epochs 30 --tag clip_b16_openai_k16_s2_lr1e-05
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Loading weights:   0%|          | 0/398 [00:00<?, ?it/s]Loading weights: 100%|██████████| 398/398 [00:00<00:00, 27420.96it/s]
+/content/proj/src/cvhw/models.py:94: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  return float(self.model.logit_scale.exp())
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796041489.118022   29753 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796041491.361380   29753 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.556382954120636, 'val_loss': 1.6773624420166016}
+/content/proj/scripts/04_finetune.py:127: UserWarning: Detected call of `lr_scheduler.step()` before `optimizer.step()`. In PyTorch 1.1.0 and later, you should call them in the opposite order: `optimizer.step()` before `lr_scheduler.step()`.  Failure to do this will result in PyTorch skipping the first value of the learning rate schedule. See more details at https://pytorch.org/docs/stable/optim.html#how-to-adjust-learning-rate
+  sched.step()
+{'epoch': 1, 'step': 23, 'lr': 0.0, 'train_loss': 1.6566, 'train_acc': 0.5543}
+{'epoch': 2, 'step': 46, 'lr': 0.0, 'train_loss': 0.8557, 'train_acc': 0.7459, 'val_acc': 0.6862, 'val_loss': 1.1299}
+{'epoch': 3, 'step': 69, 'lr': 0.0, 'train_loss': 0.4247, 'train_acc': 0.8587}
+{'epoch': 4, 'step': 92, 'lr': 0.0, 'train_loss': 0.2047, 'train_acc': 0.9375, 'val_acc': 0.6989, 'val_loss': 1.2036}
+{'epoch': 5, 'step': 115, 'lr': 0.0, 'train_loss': 0.1724, 'train_acc': 0.9484}
+{'epoch': 6, 'step': 138, 'lr': 0.0, 'train_loss': 0.1374, 'train_acc': 0.9579, 'val_acc': 0.7106, 'val_loss': 1.2517}
+{'epoch': 7, 'step': 161, 'lr': 0.0, 'train_loss': 0.0615, 'train_acc': 0.9796}
+{'epoch': 8, 'step': 184, 'lr': 0.0, 'train_loss': 0.0603, 'train_acc': 0.9769, 'val_acc': 0.7011, 'val_loss': 1.3982}
+{'epoch': 9, 'step': 207, 'lr': 0.0, 'train_loss': 0.046, 'train_acc': 0.9878}
+{'epoch': 10, 'step': 230, 'lr': 0.0, 'train_loss': 0.0665, 'train_acc': 0.9755, 'val_acc': 0.7011, 'val_loss': 1.4569}
+{'epoch': 11, 'step': 253, 'lr': 0.0, 'train_loss': 0.0305, 'train_acc': 0.9891}
+{'epoch': 12, 'step': 276, 'lr': 0.0, 'train_loss': 0.0669, 'train_acc': 0.9823, 'val_acc': 0.7149, 'val_loss': 1.435}
+{'epoch': 13, 'step': 299, 'lr': 0.0, 'train_loss': 0.018, 'train_acc': 0.9986}
+{'epoch': 14, 'step': 322, 'lr': 0.0, 'train_loss': 0.0079, 'train_acc': 0.9973, 'val_acc': 0.7064, 'val_loss': 1.5807}
+{'epoch': 15, 'step': 345, 'lr': 0.0, 'train_loss': 0.0032, 'train_acc': 0.9986}
+{'epoch': 16, 'step': 368, 'lr': 0.0, 'train_loss': 0.0029, 'train_acc': 0.9986, 'val_acc': 0.7138, 'val_loss': 1.5791}
+{'epoch': 17, 'step': 391, 'lr': 0.0, 'train_loss': 0.0025, 'train_acc': 0.9986}
+{'epoch': 18, 'step': 414, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0, 'val_acc': 0.7181, 'val_loss': 1.5405}
+{'epoch': 19, 'step': 437, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0}
+{'epoch': 20, 'step': 460, 'lr': 0.0, 'train_loss': 0.0003, 'train_acc': 1.0, 'val_acc': 0.7298, 'val_loss': 1.5083}
+{'epoch': 21, 'step': 483, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 22, 'step': 506, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7245, 'val_loss': 1.4918}
+{'epoch': 23, 'step': 529, 'lr': 0.0, 'train_loss': 0.0002, 'train_acc': 1.0}
+{'epoch': 24, 'step': 552, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7245, 'val_loss': 1.5148}
+{'epoch': 25, 'step': 575, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 26, 'step': 598, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7277, 'val_loss': 1.5172}
+{'epoch': 27, 'step': 621, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 28, 'step': 644, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7234, 'val_loss': 1.5128}
+{'epoch': 29, 'step': 667, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0}
+{'epoch': 30, 'step': 690, 'lr': 0.0, 'train_loss': 0.0001, 'train_acc': 1.0, 'val_acc': 0.7234, 'val_loss': 1.5125}
+{'tag': 'clip_b16_openai_k16_s2_lr1e-05', 'model': 'clip_b16_openai', 'k': 16, 'seed': 2, 'epochs': 30, 'lr': 1e-05, 'wd': 0.1, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'prompt_set': 'describe8', 'n_train': 752, 'best_epoch': 20, 'val_acc': 0.7297872304916382, 'test_acc': 0.7388297915458679, 'test_loss': 1.4754538536071777, 'train_time_s': 218.17043508999996, 'train_img_per_s': 101.20528013289945, 'peak_mem_gb': 4.475463168, 'trainable_params_m': 86.216751, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model convnext_b_in22k --k 60 --seed 0 --lr 3e-05 --wd 0.05 --epochs 15 --tag convnext_b_in22k_k60_s0_lr3e-05 --save_ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796041822.893700   31325 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796041825.056566   31325 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.022340426221489906, 'val_loss': 3.8687617778778076}
+/content/proj/scripts/04_finetune.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tl += float(loss) * len(y)
+{'epoch': 1, 'step': 88, 'lr': 0.0, 'train_loss': 3.6642, 'train_acc': 0.1264, 'val_acc': 0.434, 'val_loss': 3.1581}
+{'epoch': 2, 'step': 176, 'lr': 0.0, 'train_loss': 2.3762, 'train_acc': 0.6204, 'val_acc': 0.6787, 'val_loss': 1.7459}
+{'epoch': 3, 'step': 264, 'lr': 0.0, 'train_loss': 1.2322, 'train_acc': 0.7759, 'val_acc': 0.733, 'val_loss': 1.1616}
+{'epoch': 4, 'step': 352, 'lr': 0.0, 'train_loss': 0.7346, 'train_acc': 0.8427, 'val_acc': 0.7596, 'val_loss': 0.9343}
+{'epoch': 5, 'step': 440, 'lr': 0.0, 'train_loss': 0.4966, 'train_acc': 0.8917, 'val_acc': 0.7723, 'val_loss': 0.8624}
+{'epoch': 6, 'step': 528, 'lr': 0.0, 'train_loss': 0.3294, 'train_acc': 0.9315, 'val_acc': 0.7787, 'val_loss': 0.8081}
+{'epoch': 7, 'step': 616, 'lr': 0.0, 'train_loss': 0.2321, 'train_acc': 0.9545, 'val_acc': 0.7926, 'val_loss': 0.7624}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.153, 'train_acc': 0.9766, 'val_acc': 0.7979, 'val_loss': 0.7623}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.1087, 'train_acc': 0.9847, 'val_acc': 0.8021, 'val_loss': 0.7529}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0806, 'train_acc': 0.9904, 'val_acc': 0.7915, 'val_loss': 0.7687}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.0591, 'train_acc': 0.9943, 'val_acc': 0.8032, 'val_loss': 0.7538}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0491, 'train_acc': 0.995, 'val_acc': 0.7989, 'val_loss': 0.7562}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0397, 'train_acc': 0.9975, 'val_acc': 0.7979, 'val_loss': 0.7614}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.0386, 'train_acc': 0.9972, 'val_acc': 0.7957, 'val_loss': 0.7621}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0356, 'train_acc': 0.9979, 'val_acc': 0.7947, 'val_loss': 0.7615}
+{'tag': 'convnext_b_in22k_k60_s0_lr3e-05', 'model': 'convnext_b_in22k', 'k': 60, 'seed': 0, 'epochs': 15, 'lr': 3e-05, 'wd': 0.05, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': True, 'n_train': 2820, 'best_epoch': 11, 'val_acc': 0.8031914830207825, 'test_acc': 0.806382954120636, 'test_loss': 0.742367148399353, 'train_time_s': 639.6376962819995, 'train_img_per_s': 66.03738373383405, 'peak_mem_gb': 5.784568832, 'trainable_params_m': 87.614639, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model convnext_b_in22k --k 60 --seed 0 --lr 0.0001 --wd 0.05 --epochs 15 --tag convnext_b_in22k_k60_s0_lr0.0001 --save_ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796042598.438499   34650 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796042600.773769   34650 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.022340426221489906, 'val_loss': 3.8687617778778076}
+/content/proj/scripts/04_finetune.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tl += float(loss) * len(y)
+{'epoch': 1, 'step': 88, 'lr': 0.0001, 'train_loss': 3.1018, 'train_acc': 0.3168, 'val_acc': 0.6638, 'val_loss': 1.6169}
+{'epoch': 2, 'step': 176, 'lr': 0.0001, 'train_loss': 0.995, 'train_acc': 0.7635, 'val_acc': 0.7362, 'val_loss': 0.9368}
+{'epoch': 3, 'step': 264, 'lr': 0.0001, 'train_loss': 0.4746, 'train_acc': 0.8711, 'val_acc': 0.7606, 'val_loss': 0.8209}
+{'epoch': 4, 'step': 352, 'lr': 0.0001, 'train_loss': 0.2378, 'train_acc': 0.9368, 'val_acc': 0.7723, 'val_loss': 0.8175}
+{'epoch': 5, 'step': 440, 'lr': 0.0001, 'train_loss': 0.1472, 'train_acc': 0.9599, 'val_acc': 0.7851, 'val_loss': 0.7675}
+{'epoch': 6, 'step': 528, 'lr': 0.0001, 'train_loss': 0.0911, 'train_acc': 0.9776, 'val_acc': 0.7936, 'val_loss': 0.796}
+{'epoch': 7, 'step': 616, 'lr': 0.0001, 'train_loss': 0.0498, 'train_acc': 0.9865, 'val_acc': 0.8053, 'val_loss': 0.8161}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.0204, 'train_acc': 0.9972, 'val_acc': 0.8064, 'val_loss': 0.8377}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.0128, 'train_acc': 0.9975, 'val_acc': 0.8138, 'val_loss': 0.8089}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0096, 'train_acc': 0.9982, 'val_acc': 0.8181, 'val_loss': 0.8508}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.0027, 'train_acc': 0.9996, 'val_acc': 0.8223, 'val_loss': 0.8441}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0051, 'train_acc': 0.9989, 'val_acc': 0.8128, 'val_loss': 0.862}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0022, 'train_acc': 1.0, 'val_acc': 0.8149, 'val_loss': 0.8534}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.002, 'train_acc': 1.0, 'val_acc': 0.8213, 'val_loss': 0.8514}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0026, 'train_acc': 0.9996, 'val_acc': 0.8213, 'val_loss': 0.8515}
+{'tag': 'convnext_b_in22k_k60_s0_lr0.0001', 'model': 'convnext_b_in22k', 'k': 60, 'seed': 0, 'epochs': 15, 'lr': 0.0001, 'wd': 0.05, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': True, 'n_train': 2820, 'best_epoch': 11, 'val_acc': 0.8223404288291931, 'test_acc': 0.8180851340293884, 'test_loss': 0.8879668116569519, 'train_time_s': 636.3540288599988, 'train_img_per_s': 66.37814500156644, 'peak_mem_gb': 5.784568832, 'trainable_params_m': 87.614639, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model convnext_b_in22k --k 60 --seed 0 --lr 0.0003 --wd 0.05 --epochs 15 --tag convnext_b_in22k_k60_s0_lr0.0003 --save_ckpt
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796043370.880148   37973 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796043373.061651   37973 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.022340426221489906, 'val_loss': 3.8687617778778076}
+/content/proj/scripts/04_finetune.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tl += float(loss) * len(y)
+{'epoch': 1, 'step': 88, 'lr': 0.0003, 'train_loss': 2.398, 'train_acc': 0.4453, 'val_acc': 0.6872, 'val_loss': 1.083}
+{'epoch': 2, 'step': 176, 'lr': 0.0003, 'train_loss': 0.8037, 'train_acc': 0.7724, 'val_acc': 0.733, 'val_loss': 0.9475}
+{'epoch': 3, 'step': 264, 'lr': 0.0003, 'train_loss': 0.4745, 'train_acc': 0.8565, 'val_acc': 0.7521, 'val_loss': 0.9124}
+{'epoch': 4, 'step': 352, 'lr': 0.0003, 'train_loss': 0.2694, 'train_acc': 0.9215, 'val_acc': 0.7553, 'val_loss': 0.8884}
+{'epoch': 5, 'step': 440, 'lr': 0.0002, 'train_loss': 0.194, 'train_acc': 0.9418, 'val_acc': 0.7447, 'val_loss': 0.9846}
+{'epoch': 6, 'step': 528, 'lr': 0.0002, 'train_loss': 0.1316, 'train_acc': 0.9613, 'val_acc': 0.7394, 'val_loss': 1.0179}
+{'epoch': 7, 'step': 616, 'lr': 0.0002, 'train_loss': 0.0843, 'train_acc': 0.9737, 'val_acc': 0.7617, 'val_loss': 1.0002}
+{'epoch': 8, 'step': 704, 'lr': 0.0001, 'train_loss': 0.0475, 'train_acc': 0.9886, 'val_acc': 0.7766, 'val_loss': 1.0594}
+{'epoch': 9, 'step': 792, 'lr': 0.0001, 'train_loss': 0.0135, 'train_acc': 0.9972, 'val_acc': 0.7809, 'val_loss': 1.0697}
+{'epoch': 10, 'step': 880, 'lr': 0.0001, 'train_loss': 0.0109, 'train_acc': 0.9972, 'val_acc': 0.7787, 'val_loss': 1.0303}
+{'epoch': 11, 'step': 968, 'lr': 0.0001, 'train_loss': 0.0019, 'train_acc': 0.9996, 'val_acc': 0.7798, 'val_loss': 1.0021}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0025, 'train_acc': 0.9996, 'val_acc': 0.784, 'val_loss': 0.9933}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0023, 'train_acc': 0.9993, 'val_acc': 0.7851, 'val_loss': 0.9994}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.0017, 'train_acc': 0.9993, 'val_acc': 0.784, 'val_loss': 0.9998}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.001, 'train_acc': 1.0, 'val_acc': 0.7851, 'val_loss': 0.9996}
+{'tag': 'convnext_b_in22k_k60_s0_lr0.0003', 'model': 'convnext_b_in22k', 'k': 60, 'seed': 0, 'epochs': 15, 'lr': 0.0003, 'wd': 0.05, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': True, 'n_train': 2820, 'best_epoch': 13, 'val_acc': 0.785106360912323, 'test_acc': 0.7914893627166748, 'test_loss': 1.063538670539856, 'train_time_s': 635.2261413870001, 'train_img_per_s': 66.49600393927435, 'peak_mem_gb': 5.784568832, 'trainable_params_m': 87.614639, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+== convnext_b_in22k: val acc by lr {3e-05: 0.8032, 0.0001: 0.8223, 0.0003: 0.7851} -> lr 0.0001
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model convnext_b_in22k --k 60 --seed 1 --lr 0.0001 --wd 0.05 --epochs 15 --tag convnext_b_in22k_k60_s1_lr0.0001
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796044143.569944   41275 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796044145.899950   41275 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.01702127605676651, 'val_loss': 3.9187381267547607}
+/content/proj/scripts/04_finetune.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tl += float(loss) * len(y)
+{'epoch': 1, 'step': 88, 'lr': 0.0001, 'train_loss': 3.152, 'train_acc': 0.2983, 'val_acc': 0.6319, 'val_loss': 1.6947}
+{'epoch': 2, 'step': 176, 'lr': 0.0001, 'train_loss': 1.0337, 'train_acc': 0.7443, 'val_acc': 0.7181, 'val_loss': 0.984}
+{'epoch': 3, 'step': 264, 'lr': 0.0001, 'train_loss': 0.4814, 'train_acc': 0.8722, 'val_acc': 0.7628, 'val_loss': 0.8869}
+{'epoch': 4, 'step': 352, 'lr': 0.0001, 'train_loss': 0.2644, 'train_acc': 0.9297, 'val_acc': 0.7649, 'val_loss': 0.8366}
+{'epoch': 5, 'step': 440, 'lr': 0.0001, 'train_loss': 0.1388, 'train_acc': 0.9634, 'val_acc': 0.7872, 'val_loss': 0.844}
+{'epoch': 6, 'step': 528, 'lr': 0.0001, 'train_loss': 0.0761, 'train_acc': 0.9833, 'val_acc': 0.7904, 'val_loss': 0.8179}
+{'epoch': 7, 'step': 616, 'lr': 0.0001, 'train_loss': 0.0502, 'train_acc': 0.9879, 'val_acc': 0.7957, 'val_loss': 0.8367}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.021, 'train_acc': 0.9957, 'val_acc': 0.7979, 'val_loss': 0.84}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.016, 'train_acc': 0.9961, 'val_acc': 0.8043, 'val_loss': 0.851}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0055, 'train_acc': 0.9993, 'val_acc': 0.8032, 'val_loss': 0.8605}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.0053, 'train_acc': 0.9989, 'val_acc': 0.8138, 'val_loss': 0.8521}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0033, 'train_acc': 0.9993, 'val_acc': 0.8128, 'val_loss': 0.8647}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0025, 'train_acc': 0.9996, 'val_acc': 0.8106, 'val_loss': 0.8642}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.0025, 'train_acc': 0.9996, 'val_acc': 0.8117, 'val_loss': 0.8645}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0023, 'train_acc': 0.9996, 'val_acc': 0.8128, 'val_loss': 0.8646}
+{'tag': 'convnext_b_in22k_k60_s1_lr0.0001', 'model': 'convnext_b_in22k', 'k': 60, 'seed': 1, 'epochs': 15, 'lr': 0.0001, 'wd': 0.05, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'n_train': 2820, 'best_epoch': 11, 'val_acc': 0.813829779624939, 'test_acc': 0.8095744848251343, 'test_loss': 0.9190872311592102, 'train_time_s': 636.5723898499982, 'train_img_per_s': 66.35537556059167, 'peak_mem_gb': 5.784568832, 'trainable_params_m': 87.614639, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}
+>> /usr/bin/python3 /content/proj/scripts/04_finetune.py --model convnext_b_in22k --k 60 --seed 2 --lr 0.0001 --wd 0.05 --epochs 15 --tag convnext_b_in22k_k60_s2_lr0.0001
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796044908.487596   44560 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1796044910.808664   44560 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{'epoch': 0, 'val_acc': 0.023404255509376526, 'val_loss': 3.9136154651641846}
+/content/proj/scripts/04_finetune.py:129: UserWarning: Converting a tensor with requires_grad=True to a scalar may lead to unexpected behavior.
+Consider using tensor.detach() first. (Triggered internally at /__w/pytorch/pytorch/torch/csrc/autograd/generated/python_variable_methods.cpp:820.)
+  tl += float(loss) * len(y)
+{'epoch': 1, 'step': 88, 'lr': 0.0001, 'train_loss': 3.1311, 'train_acc': 0.31, 'val_acc': 0.6266, 'val_loss': 1.6809}
+{'epoch': 2, 'step': 176, 'lr': 0.0001, 'train_loss': 0.9926, 'train_acc': 0.7688, 'val_acc': 0.7543, 'val_loss': 0.922}
+{'epoch': 3, 'step': 264, 'lr': 0.0001, 'train_loss': 0.4435, 'train_acc': 0.8903, 'val_acc': 0.7745, 'val_loss': 0.8122}
+{'epoch': 4, 'step': 352, 'lr': 0.0001, 'train_loss': 0.2619, 'train_acc': 0.93, 'val_acc': 0.7766, 'val_loss': 0.8151}
+{'epoch': 5, 'step': 440, 'lr': 0.0001, 'train_loss': 0.1268, 'train_acc': 0.9702, 'val_acc': 0.7883, 'val_loss': 0.8071}
+{'epoch': 6, 'step': 528, 'lr': 0.0001, 'train_loss': 0.0781, 'train_acc': 0.978, 'val_acc': 0.7809, 'val_loss': 0.8407}
+{'epoch': 7, 'step': 616, 'lr': 0.0001, 'train_loss': 0.0492, 'train_acc': 0.9893, 'val_acc': 0.8043, 'val_loss': 0.8491}
+{'epoch': 8, 'step': 704, 'lr': 0.0, 'train_loss': 0.0233, 'train_acc': 0.9933, 'val_acc': 0.8053, 'val_loss': 0.8059}
+{'epoch': 9, 'step': 792, 'lr': 0.0, 'train_loss': 0.015, 'train_acc': 0.9975, 'val_acc': 0.8053, 'val_loss': 0.8637}
+{'epoch': 10, 'step': 880, 'lr': 0.0, 'train_loss': 0.0063, 'train_acc': 0.9993, 'val_acc': 0.8106, 'val_loss': 0.8379}
+{'epoch': 11, 'step': 968, 'lr': 0.0, 'train_loss': 0.0046, 'train_acc': 0.9989, 'val_acc': 0.8074, 'val_loss': 0.8389}
+{'epoch': 12, 'step': 1056, 'lr': 0.0, 'train_loss': 0.0027, 'train_acc': 1.0, 'val_acc': 0.8128, 'val_loss': 0.8409}
+{'epoch': 13, 'step': 1144, 'lr': 0.0, 'train_loss': 0.0033, 'train_acc': 0.9996, 'val_acc': 0.8149, 'val_loss': 0.8447}
+{'epoch': 14, 'step': 1232, 'lr': 0.0, 'train_loss': 0.0028, 'train_acc': 0.9996, 'val_acc': 0.8106, 'val_loss': 0.8458}
+{'epoch': 15, 'step': 1320, 'lr': 0.0, 'train_loss': 0.0022, 'train_acc': 0.9996, 'val_acc': 0.8106, 'val_loss': 0.846}
+{'tag': 'convnext_b_in22k_k60_s2_lr0.0001', 'model': 'convnext_b_in22k', 'k': 60, 'seed': 2, 'epochs': 15, 'lr': 0.0001, 'wd': 0.05, 'bs': 32, 'warmup': 0.05, 'evals': 15, 'workers': 2, 'save_ckpt': False, 'n_train': 2820, 'best_epoch': 13, 'val_acc': 0.8148936033248901, 'test_acc': 0.824999988079071, 'test_loss': 0.8697130680084229, 'train_time_s': 636.8781316930035, 'train_img_per_s': 66.3235207773802, 'peak_mem_gb': 5.784568832, 'trainable_params_m': 87.614639, 'gpu': 'Tesla T4', 'torch': '2.14.1+cu130'}

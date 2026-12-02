@@ -1,0 +1,61 @@
+sheet_pos,test_pos,hf_idx,true,pred,conf,top3,category,note,true_in_top3
+0,8,8,banded,lined,0.235,"lined, banded, woven",label doubtful,thin diagonal stripes: lined/striped rather than banded,True
+1,20,20,banded,lined,0.671,"lined, banded, flecked",label doubtful,"pinstripe shirt: thin lines, not bands",True
+2,31,31,banded,lined,0.412,"lined, banded, grooved",look-alike classes,wide vertical bands; banded vs lined differ by stripe width,True
+3,36,36,banded,lined,0.499,"lined, banded, striped",look-alike classes,horizontal bands,True
+4,42,42,blotchy,bubbly,0.444,"bubbly, pitted, crystalline",multi-texture,water/ice with visible bubbles,False
+5,44,44,blotchy,sprinkled,0.204,"sprinkled, freckled, frilly",object/scene,"pears; blotchy skin, speckles look sprinkled",False
+6,46,46,blotchy,smeared,0.673,"smeared, blotchy, stained",look-alike classes,watercolour sea; blotchy vs smeared,True
+7,48,48,blotchy,honeycombed,0.231,"honeycombed, blotchy, sprinkled",atypical/synthetic,rendered Voronoi cells look like honeycomb,True
+8,70,70,blotchy,cracked,0.183,"cracked, stratified, crosshatched",atypical/synthetic,"wood close-up, blotches barely visible",False
+9,74,74,blotchy,smeared,0.504,"smeared, stained, blotchy",look-alike classes,black ink blotches; blotchy vs smeared,True
+10,88,88,dotted,polka-dotted,0.322,"polka-dotted, dotted, sprinkled",look-alike classes,large round dots; dotted vs polka-dotted,True
+11,139,139,fibrous,matted,0.711,"matted, fibrous, braided",look-alike classes,hair: fibrous vs matted,True
+12,180,180,flecked,knitted,0.889,"knitted, flecked, braided",multi-texture,tweed knit with flecks: both true,True
+13,190,190,flecked,knitted,0.441,"knitted, flecked, gauzy",multi-texture,knit with sequin flecks: both true,True
+14,351,351,grid,lined,0.253,"lined, waffled, crosshatched",look-alike classes,grid paper; grid = lines in two directions,False
+15,369,369,grooved,lined,0.417,"lined, banded, grooved",label doubtful,frontal grooves look like flat black/white lines,True
+16,380,380,grooved,honeycombed,0.379,"honeycombed, grooved, pleated",multi-texture,shower wall: grooves plus hexagon tiles,True
+17,465,465,interlaced,braided,0.395,"braided, fibrous, spiralled",look-alike classes,basket: interlaced vs braided,False
+18,635,635,lined,banded,0.229,"banded, lined, grooved",look-alike classes,striped tape rolls: lined vs banded,True
+19,662,662,marbled,veined,0.144,"veined, sprinkled, wrinkled",look-alike classes,marbled meat: marbled vs veined,False
+20,679,679,marbled,blotchy,0.42,"blotchy, marbled, swirly",atypical/synthetic,rendered purple marble pattern,True
+21,684,684,matted,fibrous,0.459,"fibrous, matted, porous",look-alike classes,dry needles: matted vs fibrous,True
+22,691,691,matted,crosshatched,0.532,"crosshatched, matted, smeared",object/scene,pencil drawing of a dog; hatching strokes,True
+23,726,726,meshed,woven,0.563,"woven, perforated, grid",look-alike classes,cane webbing: meshed vs woven,False
+24,730,730,meshed,grid,0.237,"grid, meshed, perforated",look-alike classes,wire mesh: meshed vs grid,True
+25,831,831,perforated,meshed,0.344,"meshed, perforated, grid",look-alike classes,slotted metal: perforated vs meshed,True
+26,836,836,perforated,grid,0.281,"grid, perforated, meshed",look-alike classes,holes in a regular lattice: perforated vs grid,True
+27,850,850,pitted,flecked,0.312,"flecked, pitted, porous",multi-texture,concrete with pits and flecks,True
+28,866,866,pitted,stained,0.26,"stained, studded, pitted",multi-texture,rusty riveted metal: pitted and stained,True
+29,870,870,pitted,stratified,0.613,"stratified, pitted, potholed",multi-texture,sandstone with layers and holes,True
+30,877,877,pitted,stained,0.27,"stained, cracked, pitted",multi-texture,corroded pipe: pits and stains,True
+31,879,879,pitted,porous,0.72,"porous, pitted, flecked",look-alike classes,rough rock: pitted vs porous,True
+32,901,901,pleated,zigzagged,0.378,"zigzagged, swirly, pleated",multi-texture,pleats folded in zigzags,True
+33,985,985,polka-dotted,dotted,0.648,"dotted, polka-dotted, lined",look-alike classes,polka dots on a shirt: polka-dotted vs dotted,True
+34,1036,1036,porous,bumpy,0.256,"bumpy, pitted, perforated",object/scene,ceramic spheres: shape reads as bumpy,False
+35,1057,1057,potholed,cracked,0.666,"cracked, potholed, porous",multi-texture,cracked asphalt with a pothole,True
+36,1132,1132,smeared,blotchy,0.569,"blotchy, stained, pitted",look-alike classes,rusty paint: smeared vs blotchy,False
+37,1134,1134,smeared,stained,0.554,"stained, blotchy, smeared",look-alike classes,paper: smeared vs stained,True
+38,1182,1182,spiralled,braided,0.602,"braided, woven, spiralled",look-alike classes,twisted rope: spiralled vs braided,True
+39,1202,1202,sprinkled,blotchy,0.554,"blotchy, smeared, stained",image quality,"dark, low contrast; sprinkles hardly visible",False
+40,1208,1208,sprinkled,flecked,0.223,"flecked, pitted, blotchy",look-alike classes,white specks: sprinkled vs flecked,False
+41,1228,1228,sprinkled,veined,0.306,"veined, bubbly, bumpy",multi-texture,petal with droplets and veins,False
+42,1243,1243,stained,interlaced,0.142,"interlaced, stained, studded",object/scene,old forks and spoon,True
+43,1244,1244,stained,potholed,0.57,"potholed, stained, pitted",object/scene,mine shaft scene,True
+44,1267,1267,stained,wrinkled,0.479,"wrinkled, stained, blotchy",multi-texture,crumpled stained paper,True
+45,1301,1301,stratified,marbled,0.487,"marbled, stratified, crystalline",look-alike classes,agate layers: stratified vs marbled,True
+46,1347,1347,striped,lined,0.182,"lined, woven, banded",look-alike classes,thin woven stripes: striped vs lined,False
+47,1348,1348,striped,veined,0.248,"veined, striped, bumpy",object/scene,striped bug,True
+48,1362,1362,bumpy,pitted,0.219,"pitted, bumpy, potholed",object/scene,lichen-covered rocky landscape,True
+49,1369,1369,bumpy,porous,0.527,"porous, cracked, pitted",look-alike classes,rough rock: bumpy vs porous,False
+50,1378,1378,bumpy,potholed,0.348,"potholed, bumpy, matted",object/scene,desert with round stones,True
+51,1396,1396,bumpy,frilly,0.151,"frilly, sprinkled, bumpy",atypical/synthetic,meringue peaks,True
+52,1454,1454,swirly,smeared,0.616,"smeared, swirly, spiralled",atypical/synthetic,rendered fractal swirl,True
+53,1482,1482,veined,cobwebbed,0.193,"cobwebbed, veined, blotchy",atypical/synthetic,rendered vein network,True
+54,1568,1568,woven,knitted,0.486,"knitted, woven, braided",look-alike classes,chunky yarn rug: woven vs knitted,True
+55,1717,1717,chequered,lined,0.216,"lined, chequered, grid",look-alike classes,tartan: chequered vs lined,True
+56,1792,1792,cracked,veined,0.376,"veined, stratified, cracked",atypical/synthetic,tree bark fissures,True
+57,1812,1812,crosshatched,cracked,0.756,"cracked, stratified, porous",multi-texture,dried mud: crosshatch formed by cracks,False
+58,1817,1817,crosshatched,grid,0.276,"grid, smeared, crosshatched",look-alike classes,plaid-like fabric: crosshatched vs grid,True
+59,1827,1827,crosshatched,stained,0.172,"stained, blotchy, crosshatched",multi-texture,faint scratches plus stains on wood,True

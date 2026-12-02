@@ -1,0 +1,48 @@
+,acc_name,top_wrong_name,acc_ensemble8,top_wrong_ensemble8,acc_describe8,top_wrong_describe8,gain_desc
+interlaced,0.775,stained (4/40),0.725,braided (3/40),0.125,swirly (12/40),-0.6
+flecked,0.8,porous (2/40),0.75,knitted (3/40),0.45,knitted (5/40),-0.3
+braided,0.6,woven (7/40),0.85,woven (4/40),0.575,woven (8/40),-0.275
+lined,0.3,striped (27/40),0.45,striped (21/40),0.275,striped (27/40),-0.175
+sprinkled,0.425,flecked (11/40),0.475,flecked (6/40),0.35,flecked (10/40),-0.125
+crosshatched,0.65,woven (3/40),0.475,chequered (4/40),0.35,grid (4/40),-0.125
+pleated,0.85,wrinkled (2/40),0.725,frilly (3/40),0.6,frilly (5/40),-0.125
+freckled,0.525,blotchy (10/40),0.775,blotchy (5/40),0.675,blotchy (5/40),-0.09999999999999998
+crystalline,0.8,gauzy (7/40),0.925,cracked (1/40),0.85,blotchy (2/40),-0.07500000000000007
+grid,0.225,perforated (10/40),0.425,perforated (10/40),0.35,meshed (6/40),-0.07500000000000001
+chequered,1.0,,1.0,,0.925,grid (3/40),-0.07499999999999996
+veined,0.875,marbled (2/40),0.8,fibrous (4/40),0.75,frilly (3/40),-0.050000000000000044
+porous,0.725,flecked (3/40),0.375,flecked (8/40),0.325,pitted (15/40),-0.04999999999999999
+polka-dotted,0.825,dotted (4/40),0.95,dotted (1/40),0.9,dotted (2/40),-0.04999999999999993
+studded,0.975,perforated (1/40),0.975,perforated (1/40),0.925,perforated (1/40),-0.04999999999999993
+potholed,0.825,cobwebbed (3/40),0.825,fibrous (5/40),0.775,pitted (5/40),-0.04999999999999993
+grooved,0.275,pleated (9/40),0.4,lined (15/40),0.375,lined (9/40),-0.025000000000000022
+cobwebbed,1.0,,1.0,,0.975,cracked (1/40),-0.025000000000000022
+paisley,1.0,,1.0,,0.975,lacelike (1/40),-0.025000000000000022
+stained,0.125,blotchy (20/40),0.25,blotchy (16/40),0.225,blotchy (14/40),-0.024999999999999994
+scaly,0.9,veined (2/40),0.975,frilly (1/40),0.975,frilly (1/40),0.0
+perforated,0.95,meshed (1/40),0.925,dotted (1/40),0.925,grid (2/40),0.0
+zigzagged,0.975,perforated (1/40),1.0,,1.0,,0.0
+fibrous,0.725,gauzy (3/40),0.65,crosshatched (3/40),0.65,matted (13/40),0.0
+dotted,0.35,polka-dotted (26/40),0.05,polka-dotted (38/40),0.05,polka-dotted (34/40),0.0
+bubbly,0.65,porous (10/40),1.0,,1.0,,0.0
+lacelike,0.95,meshed (1/40),0.975,paisley (1/40),0.975,paisley (1/40),0.0
+frilly,0.575,fibrous (7/40),0.925,blotchy (1/40),0.95,blotchy (1/40),0.02499999999999991
+swirly,0.75,paisley (4/40),0.775,paisley (6/40),0.8,paisley (4/40),0.025000000000000022
+striped,0.8,matted (2/40),0.85,lined (1/40),0.875,banded (2/40),0.025000000000000022
+honeycombed,0.675,perforated (5/40),0.8,grid (2/40),0.85,perforated (2/40),0.04999999999999993
+banded,0.0,striped (38/40),0.0,striped (36/40),0.05,striped (38/40),0.05
+smeared,0.45,blotchy (5/40),0.625,stained (4/40),0.675,blotchy (3/40),0.050000000000000044
+spiralled,0.45,swirly (9/40),0.6,swirly (4/40),0.65,swirly (6/40),0.050000000000000044
+cracked,0.825,veined (4/40),0.725,veined (3/40),0.775,smeared (3/40),0.050000000000000044
+waffled,0.8,honeycombed (2/40),0.8,grid (5/40),0.875,grid (3/40),0.07499999999999996
+pitted,0.1,porous (14/40),0.15,flecked (10/40),0.25,flecked (8/40),0.1
+knitted,0.9,flecked (2/40),0.75,braided (2/40),0.875,striped (3/40),0.125
+gauzy,0.675,pleated (7/40),0.775,pleated (6/40),0.9,frilly (3/40),0.125
+woven,0.65,meshed (4/40),0.4,braided (6/40),0.525,gauzy (3/40),0.125
+wrinkled,0.75,veined (3/40),0.65,pleated (6/40),0.8,blotchy (2/40),0.15000000000000002
+bumpy,0.1,scaly (11/40),0.2,scaly (12/40),0.4,pitted (5/40),0.2
+stratified,0.225,veined (12/40),0.625,fibrous (8/40),0.85,lined (3/40),0.22499999999999998
+marbled,0.3,veined (25/40),0.4,veined (15/40),0.625,veined (4/40),0.22499999999999998
+blotchy,0.125,marbled (10/40),0.25,stained (10/40),0.575,smeared (4/40),0.32499999999999996
+meshed,0.775,perforated (5/40),0.375,perforated (8/40),0.725,perforated (5/40),0.35
+matted,0.3,fibrous (10/40),0.025,fibrous (19/40),0.7,banded (2/40),0.6749999999999999

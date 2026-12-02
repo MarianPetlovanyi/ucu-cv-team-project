@@ -1,0 +1,27 @@
+{
+  "clip_b32_openai": {
+    "prompt_set": "describe8",
+    "val_acc": 0.528723418712616,
+    "test_acc": 0.5249999761581421
+  },
+  "clip_b16_openai": {
+    "prompt_set": "describe8",
+    "val_acc": 0.5606383085250854,
+    "test_acc": 0.5452127456665039
+  },
+  "clip_l14_openai": {
+    "prompt_set": "describe8",
+    "val_acc": 0.6234042644500732,
+    "test_acc": 0.5978723168373108
+  },
+  "clip_b32_laion2b": {
+    "prompt_set": "describe8",
+    "val_acc": 0.5904255509376526,
+    "test_acc": 0.5968084931373596
+  },
+  "siglip_b16_webli": {
+    "prompt_set": "describe8",
+    "val_acc": 0.664893627166748,
+    "test_acc": 0.6606382727622986
+  }
+}

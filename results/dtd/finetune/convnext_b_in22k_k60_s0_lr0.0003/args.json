@@ -1,0 +1,14 @@
+{
+  "model": "convnext_b_in22k",
+  "k": 60,
+  "seed": 0,
+  "epochs": 15,
+  "lr": 0.0003,
+  "wd": 0.05,
+  "bs": 32,
+  "warmup": 0.05,
+  "evals": 15,
+  "workers": 2,
+  "save_ckpt": true,
+  "tag": "convnext_b_in22k_k60_s0_lr0.0003"
+}

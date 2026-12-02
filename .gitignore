@@ -1,0 +1,13 @@
+# local environment
+.venv/
+__pycache__/
+.pytest_cache/
+
+# regenerable caches: frozen features, logits, checkpoints (~280 MB); see README "Reproduce"
+cache/
+
+# large intermediate tensors of the error analysis (written by scripts/06_error_analysis.py)
+results/dtd/error_analysis/*.pt
+
+# process ids of the Colab runs
+*.pid

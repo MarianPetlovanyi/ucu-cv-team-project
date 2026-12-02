@@ -1,0 +1,14 @@
+{
+  "model": "clip_b16_openai",
+  "k": 60,
+  "seed": 2,
+  "epochs": 15,
+  "lr": 1e-05,
+  "wd": 0.1,
+  "bs": 32,
+  "warmup": 0.05,
+  "evals": 15,
+  "workers": 2,
+  "save_ckpt": false,
+  "tag": "clip_b16_openai_k60_s2_lr1e-05"
+}

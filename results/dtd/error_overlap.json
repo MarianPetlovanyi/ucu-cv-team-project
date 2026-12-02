@@ -1,0 +1,28 @@
+{
+ "siglip probe": {
+  "errors": 292,
+  "median_conf_on_errors": 0.41600173711776733,
+  "share_of_errors_with_conf_gt_0.9": 0.003424657534246575
+ },
+ "convnext_b_in22k fine-tune s0": {
+  "errors": 342,
+  "median_conf_on_errors": 0.9122310280799866,
+  "share_of_errors_with_conf_gt_0.9": 0.5146198830409356
+ },
+ "clip_b16_openai fine-tune s0": {
+  "errors": 359,
+  "median_conf_on_errors": 0.8846648335456848,
+  "share_of_errors_with_conf_gt_0.9": 0.4763231197771588
+ },
+ "siglip probe & convnext_b_in22k fine-tune s0": {
+  "both_wrong": 188,
+  "same_wrong_label": 123,
+  "expected_if_independent": 53.11914893617021
+ },
+ "siglip probe & clip_b16_openai fine-tune s0": {
+  "both_wrong": 209,
+  "same_wrong_label": 127,
+  "expected_if_independent": 55.75957446808511
+ },
+ "all_wrong": 167
+}

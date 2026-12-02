@@ -1,0 +1,18 @@
+{
+  "n_test": 1880,
+  "attn_argmax_is_max_norm_token": 0.31436170212765957,
+  "median_attn_top1_mass": 0.1807975172996521,
+  "median_attn_mass_on_top4_norm_tokens": 0.30326002836227417,
+  "median_attn_entropy_bits": 6.031316757202148,
+  "uniform_entropy_bits": 7.614709844115208,
+  "attn_argmax_on_border": 0.8638297872340426,
+  "border_fraction_of_tokens": 0.2653061224489796,
+  "most_common_argmax_positions": {
+    "r9c13": 1621,
+    "r1c11": 256,
+    "r3c13": 3
+  },
+  "median_norm_ratio_top1_vs_median": 5.215126037597656,
+  "mean_pairwise_cos_h_att": 0.9854182004928589,
+  "mean_pairwise_cos_h_rand": 0.16832607984542847
+}
