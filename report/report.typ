@@ -1,6 +1,6 @@
 #import "@preview/cmarker:0.1.6"
 
-#set document(title: "Do you still need to train? Zero-shot vs trained on DTD")
+#set document(title: "Zero-shot vision-language models vs trained classifiers on DTD", author: ("Marian Petlovanyi", "Margareta Kepler"))
 #set page(paper: "a4", margin: (x: 1.75cm, top: 1.5cm, bottom: 1.6cm), numbering: "1")
 #set text(font: "New Computer Modern", size: 9.8pt, lang: "en")
 #set par(justify: true, leading: 0.52em, spacing: 0.75em)
@@ -16,7 +16,9 @@
 #let fig(path, w: 100%) = image("figures/" + path, width: w)
 
 #align(center)[
-  #text(size: 15pt, weight: "bold")[Do you still need to train? \ Zero-shot vision-language models vs trained classifiers on DTD]
+  #text(size: 15pt, weight: "bold")[Zero-shot vision-language models vs trained classifiers on DTD]
+  #v(0.1em)
+  #text(size: 10.5pt)[Marian Petlovanyi, Margareta Kepler]
   #v(0.2em)
   #text(size: 9.5pt)[Computer Vision, Module 2 home assignment · track (d) · dataset: Describable Textures (DTD), 47 classes \
   Code: #link("https://github.com/MarianPetlovanyi/ucu-cv-team-project")[`github.com/MarianPetlovanyi/ucu-cv-team-project`]]
@@ -328,7 +330,7 @@ multiplies the gradient with the activations, and these tokens have ≈ 5× the 
 
 = Conclusion
 
-Do you still need to train? On textures, yes, but only a little, and a better pretrained model gives more than additional training. Zero-shot is 18 to 24 points below a trained probe, because DTD's class names are adjectives that the text
+On textures, training is still needed, but only a little, and a better pretrained model gives more than additional training. Zero-shot is 18 to 24 points below a trained probe, because DTD's class names are adjectives that the text
 encoder links only weakly to images; class descriptions recover up to 10 of them for OpenAI CLIP. A linear probe on frozen features
 recovers the rest for ≈ 20 GPU-seconds, and with the zero-shot classifier as a prior it beats zero-shot from the first
 label on. End-to-end fine-tuning adds +4.6 points to CLIP B/16 and +1.2 to ConvNeXt-B at 25 to 100× the cost, nothing at 4

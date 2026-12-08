@@ -22,7 +22,7 @@
 \usepackage{newunicodechar}
 \usepackage[hidelinks]{hyperref}
 
-\hypersetup{pdftitle={Do you still need to train? Zero-shot vs trained on DTD}}
+\hypersetup{pdftitle={Zero-shot vision-language models vs trained classifiers on DTD},pdfauthor={Marian Petlovanyi, Margareta Kepler}}
 
 % Unicode used in the text and in journal.md / llm_log.md
 \newunicodechar{≈}{\ensuremath{\approx}}
@@ -69,7 +69,9 @@
 \begin{document}
 
 \begin{center}
-  {\Large\bfseries Do you still need to train?\\ Zero-shot vision-language models vs trained classifiers on DTD\par}
+  {\Large\bfseries Zero-shot vision-language models vs trained classifiers on DTD\par}
+  \vspace{0.3em}
+  {\normalsize Marian Petlovanyi, Margareta Kepler\par}
   \vspace{0.3em}
   {\small Computer Vision, Module 2 home assignment · track (d) · dataset: Describable Textures (DTD), 47 classes\\
   Code: \href{https://github.com/MarianPetlovanyi/ucu-cv-team-project}{\texttt{github.com/MarianPetlovanyi/ucu-cv-team-project}}\par}
@@ -444,7 +446,7 @@ Table~\ref{tab:sink}) gave explanations we could check.
 
 \section{Conclusion}
 
-Do you still need to train? On textures, yes, but only a little, and a better pretrained model gives more than additional training. Zero-shot is 18 to 24 points below a trained probe, because DTD's class names are adjectives that the text
+On textures, training is still needed, but only a little, and a better pretrained model gives more than additional training. Zero-shot is 18 to 24 points below a trained probe, because DTD's class names are adjectives that the text
 encoder links only weakly to images; class descriptions recover up to 10 of them for OpenAI CLIP. A linear probe on frozen features
 recovers the rest for ≈ 20 GPU-seconds, and with the zero-shot classifier as a prior it beats zero-shot from the first
 label on. End-to-end fine-tuning adds +4.6 points to CLIP B/16 and +1.2 to ConvNeXt-B at 25 to 100× the cost, nothing at 4
