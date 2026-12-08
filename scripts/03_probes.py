@@ -87,7 +87,18 @@ def main():
             msg = "  ".join(f"{m}={np.mean([r['test_acc'] for r in last if r['method'] == m]):.3f}"
                             for m in ("probe", "mix", "prior") if any(r["method"] == m for r in last))
             print(f"{key:18s} k={k:3d}  {msg}", flush=True)
-        pd.DataFrame(rows).to_csv(RESULTS / "dtd" / args.out, index=False)
+        save_rows(rows, RESULTS / "dtd" / args.out)
+
+
+def save_rows(rows, path):
+    """Replace only the rows of the models run now; the other models' rows are kept as they are (E10 added DINOv2
+    later: re-running the other probes could flip lambda ties, see E4, and change numbers already reported)."""
+    new = pd.DataFrame(rows)
+    if path.exists():
+        old = pd.read_csv(path, dtype=str, keep_default_na=False)
+        old = old[~old.model.isin(set(new.model))]
+        new = pd.concat([old, new.astype(str)], ignore_index=True)
+    new.to_csv(path, index=False)
 
 
 if __name__ == "__main__":

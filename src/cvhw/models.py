@@ -21,10 +21,16 @@ VLMS = {
     "siglip_b16_webli": ("siglip", "google/siglip-base-patch16-224"),
 }
 BACKBONES = {
-    # key: timm name (supervised on labels only, no language)
+    # key: timm name (no language: supervised on labels, or self-supervised for DINOv2)
     "convnext_b_in22k": "convnext_base.fb_in22k",
     "convnext_t_in1k": "convnext_tiny.fb_in1k",
+    # E10 (added 8 Dec): self-supervised, no labels and no language. Not the hands-on's ViT-S/14.
+    "dinov2_b14_lvd142m": "vit_base_patch14_dinov2.lvd142m",
 }
+# timm's DINOv2 config is 518 px (position embeddings stored at 37x37, DINOv2's short high-resolution final phase).
+# We run it at 224 px like the other models and like the official HF processor of facebook/dinov2-base; timm
+# interpolates the position embeddings to 16x16 once at load time.
+BACKBONE_KW = {"dinov2_b14_lvd142m": {"img_size": 224}}
 FEATURE_MODELS = list(VLMS) + list(BACKBONES)
 PRETTY = {
     "clip_b32_openai": "CLIP B/32 (OpenAI)",
@@ -34,6 +40,7 @@ PRETTY = {
     "siglip_b16_webli": "SigLIP B/16 (WebLI)",
     "convnext_b_in22k": "ConvNeXt-B (IN-22k)",
     "convnext_t_in1k": "ConvNeXt-T (IN-1k)",
+    "dinov2_b14_lvd142m": "DINOv2 B/14 (no labels)",
 }
 
 CLIP_MEAN, CLIP_STD = (0.48145466, 0.4578275, 0.40821073), (0.26862954, 0.26130258, 0.27577711)
@@ -58,6 +65,10 @@ def eval_transform(key: str):
     if key in VLMS:
         # CLIPImageProcessor: shortest side 224 (bicubic) + center crop 224
         return T.Compose([T.Resize(224, interpolation=BICUBIC), T.CenterCrop(224), T.ToTensor(), T.Normalize(mean, std)])
+    if key.startswith("dinov2"):
+        # = HF BitImageProcessor of facebook/dinov2-base: shortest side 256 (bicubic) + centre crop 224.
+        # Not timm's resolve_data_config: it reads the 518 px pretrained config even when img_size=224.
+        return T.Compose([T.Resize(256, interpolation=BICUBIC), T.CenterCrop(224), T.ToTensor(), T.Normalize(mean, std)])
     import timm
     from timm.data import create_transform, resolve_data_config
 
@@ -133,20 +144,21 @@ class VLM(nn.Module):
 def load_backbone(key: str, num_classes: int = 0):
     import timm
 
-    return timm.create_model(BACKBONES[key], pretrained=True, num_classes=num_classes)
+    return timm.create_model(BACKBONES[key], pretrained=True, num_classes=num_classes, **BACKBONE_KW.get(key, {}))
 
 
 class CLIPClassifier(nn.Module):
-    """CLIP image encoder + cosine classifier initialised from the zero-shot text classifier.
+    """CLIP / SigLIP image encoder + cosine classifier initialised from the zero-shot text classifier.
 
-    logits = s * normalize(f(x)) @ W^T + b, with W = text embeddings and s = CLIP's logit scale at init,
-    so at step 0 the model is exactly the zero-shot classifier."""
+    logits = s * normalize(f(x)) @ W^T + b, with W = text embeddings and s = the model's logit scale at init,
+    so at step 0 the model is exactly the zero-shot classifier (SigLIP's logit bias is the same for every class,
+    so it does not change the softmax and is left out)."""
 
     def __init__(self, vlm: VLM, text_weights: torch.Tensor):
         super().__init__()
-        assert vlm.family == "clip"
         self.vision = vlm.model.vision_model
-        self.proj = vlm.model.visual_projection
+        # SigLIP's pooler output (MAP head) is already in the joint image-text space; CLIP needs its projection
+        self.proj = vlm.model.visual_projection if vlm.family == "clip" else nn.Identity()
         self.head = nn.Linear(text_weights.shape[1], text_weights.shape[0])
         with torch.no_grad():
             self.head.weight.copy_(text_weights)

@@ -1,5 +1,6 @@
 # local environment
 .venv/
+.venv-rocm/
 __pycache__/
 .pytest_cache/
 
@@ -11,3 +12,15 @@ results/dtd/error_analysis/*.pt
 
 # process ids of the Colab runs
 *.pid
+
+# local W&B run files (scripts/14_wandb_upload.py)
+wandb/
+
+# LaTeX build files of report/report.tex (latexmk -jobname=report_latex)
+report/*.aux
+report/*.log
+report/*.out
+report/*.fls
+report/*.fdb_latexmk
+report/*.synctex.gz
+report/report_latex.pdf

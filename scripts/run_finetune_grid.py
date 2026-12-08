@@ -13,6 +13,8 @@ FT = ROOT / "results" / "dtd" / "finetune"
 GRID = {
     "clip_b16_openai": {"lrs": [3e-6, 1e-5, 3e-5], "wd": 0.1},
     "convnext_b_in22k": {"lrs": [3e-5, 1e-4, 3e-4], "wd": 0.05},
+    # E9, added later: same grid as CLIP B/16; 3e-6 won on val at the edge of the grid, so 1e-6 was added (val only)
+    "siglip_b16_webli": {"lrs": [1e-6, 3e-6, 1e-5, 3e-5], "wd": 0.1},
 }
 FEW_SHOT = {4: 60, 16: 30}   # k -> epochs (~300 and ~700 optimiser steps at batch 32)
 EXTRA_SEEDS = [1, 2]
@@ -44,7 +46,7 @@ def main():
         (FT / f"_chosen_lr_{model}.json").write_text(json.dumps({"lr": best_lr, "val": {str(k): val_acc(t) for k, t in tags.items()}}))
         for s in EXTRA_SEEDS:
             run(model, 60, s, best_lr, g["wd"], 15)
-        if model.startswith("clip"):
+        if model == "clip_b16_openai":   # few-shot fine-tuning only for CLIP B/16
             for k, ep in FEW_SHOT.items():
                 for s in [0] + EXTRA_SEEDS:
                     run(model, k, s, best_lr, g["wd"], ep)

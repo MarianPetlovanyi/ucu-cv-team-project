@@ -14,6 +14,11 @@
   "median_conf_on_errors": 0.8846648335456848,
   "share_of_errors_with_conf_gt_0.9": 0.4763231197771588
  },
+ "siglip_b16_webli fine-tune s0": {
+  "errors": 292,
+  "median_conf_on_errors": 0.7409923076629639,
+  "share_of_errors_with_conf_gt_0.9": 0.2602739726027397
+ },
  "siglip probe & convnext_b_in22k fine-tune s0": {
   "both_wrong": 188,
   "same_wrong_label": 123,
@@ -24,5 +29,11 @@
   "same_wrong_label": 127,
   "expected_if_independent": 55.75957446808511
  },
- "all_wrong": 167
+ "siglip probe & siglip_b16_webli fine-tune s0": {
+  "both_wrong": 197,
+  "same_wrong_label": 134,
+  "expected_if_independent": 45.353191489361706
+ },
+ "all_wrong": 167,
+ "all_wrong_incl_siglip_fine-tune": 141
 }

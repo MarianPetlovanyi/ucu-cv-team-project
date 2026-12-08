@@ -1,0 +1,3 @@
+model,infer_img_per_s,infer_peak_mem_gb,train_img_per_s,train_peak_mem_gb,gpu,torch
+clip_b16_openai,1487.6993968732295,1.213869056,368.23289508544804,4.84837632,AMD Radeon RX 7900 XTX,2.15.0+rocm10.0
+siglip_b16_webli,1388.0393052130407,1.41718272,382.652737682449,4.70418944,AMD Radeon RX 7900 XTX,2.15.0+rocm10.0

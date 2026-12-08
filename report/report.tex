@@ -1,0 +1,567 @@
+% LaTeX version of report.typ (same text, numbers, tables and figures).
+% Build (from report/):
+%   python3 md2tex.py journal.md journal.tex      % appendix A, regenerate after editing journal.md
+%   python3 md2tex.py llm_log.md llm_log.tex      % appendix B, regenerate after editing llm_log.md
+%   latexmk -pdf -jobname=report_latex report.tex
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{textcomp}
+\usepackage[a4paper,hmargin=1.75cm,top=1.5cm,bottom=1.6cm,footskip=0.8cm]{geometry}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage[font=small,skip=4pt]{caption}
+\usepackage{enumitem}
+\usepackage{placeins}
+\usepackage{microtype}
+\usepackage{newunicodechar}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{pdftitle={Do you still need to train? Zero-shot vs trained on DTD}}
+
+% Unicode used in the text and in journal.md / llm_log.md
+\newunicodechar{≈}{\ensuremath{\approx}}
+\newunicodechar{≤}{\ensuremath{\leq}}
+\newunicodechar{≥}{\ensuremath{\geq}}
+\newunicodechar{∈}{\ensuremath{\in}}
+\newunicodechar{‖}{\ensuremath{\|}}
+\newunicodechar{α}{\ensuremath{\alpha}}
+\newunicodechar{β}{\ensuremath{\beta}}
+\newunicodechar{θ}{\ensuremath{\theta}}
+\newunicodechar{λ}{\ensuremath{\lambda}}
+\newunicodechar{→}{\ensuremath{\rightarrow}}
+\newunicodechar{↑}{\ensuremath{\uparrow}}
+\newunicodechar{↓}{\ensuremath{\downarrow}}
+\newunicodechar{−}{\textminus}
+\newunicodechar{±}{\textpm}
+\newunicodechar{×}{\texttimes}
+\newunicodechar{·}{\textperiodcentered}
+\newunicodechar{²}{\textsuperscript{2}}
+\newunicodechar{…}{\textellipsis}
+
+% compact but standard layout
+\frenchspacing
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}%
+  {-2.2ex \@plus -.6ex \@minus -.2ex}{1.0ex \@plus .2ex}{\normalfont\large\bfseries}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}%
+  {-1.8ex \@plus -.5ex \@minus -.2ex}{0.7ex \@plus .2ex}{\normalfont\normalsize\bfseries}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{\z@}%
+  {0.9ex \@plus .4ex \@minus .2ex}{-0.5em}{\normalfont\normalsize\bfseries}}
+\makeatother
+\setlist{itemsep=1pt,parsep=0pt,topsep=2pt}
+\renewcommand{\topfraction}{0.9}
+\renewcommand{\bottomfraction}{0.6}
+\renewcommand{\textfraction}{0.1}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\textfloatsep}{12pt plus 2pt minus 4pt}
+\setlength{\floatsep}{10pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+
+% non-floating table set in the text (no caption), as in the Typst version
+\newenvironment{inlinetable}{\par\smallskip\noindent\footnotesize}{\par\smallskip}
+
+\begin{document}
+
+\begin{center}
+  {\Large\bfseries Do you still need to train?\\ Zero-shot vision-language models vs trained classifiers on DTD\par}
+  \vspace{0.3em}
+  {\small Computer Vision, Module 2 home assignment · track (d) · dataset: Describable Textures (DTD), 47 classes\\
+  Code: \href{https://github.com/MarianPetlovanyi/ucu-cv-team-project}{\texttt{github.com/MarianPetlovanyi/ucu-cv-team-project}}\par}
+\end{center}
+
+\begin{abstract}
+\noindent On textures the best zero-shot model (SigLIP B/16) reaches 66~\% with no labels; OpenAI CLIP
+B/16 only 55~\%. Training on labels helps a lot: +18 to +24 points with all 60 labels per class, and a linear probe on
+frozen features gives almost all of this gain with seconds of compute (SigLIP: 84.5~\%). Four labelled images per class
+are enough to beat zero-shot, and one is enough if the probe is regularised towards the zero-shot text classifier
+(+20 points at 1 shot). End-to-end fine-tuning adds +4.6 points to CLIP B/16 at 25× the GPU time
+of a probe, but only +1.2 (not significant) to ConvNeXt-B, nothing at 4 shots, and nothing to the best backbone:
+fine-tuned SigLIP reaches 83.9 ± 0.5~\%, its frozen probe 84.5~\%. The error analysis shows the remaining errors are
+mostly about the label set itself (near-synonym classes, images with two textures), and that the attention map
+of the best model points to a fixed, uninformative ``sink'' patch, so it does not explain the decisions.
+\end{abstract}
+
+\section{Introduction}
+
+DTD is a hard test for zero-shot classification: the 47 class names are adjectives (\emph{banded, matted, pitted,
+interlaced}) that rarely appear in photo captions, many are near-synonyms (\emph{dotted / polka-dotted}, \emph{banded / lined /
+striped}), and texture images usually contain no object. Track (d) asks how accurate a zero-shot vision-language model is, how much training on our labels improves it, and at what cost. We split the question into seven experiments, each with a
+hypothesis written before running it (Appendix~\ref{app:journal} has the full journal with predicted numbers), and four
+follow-ups: E8 (Table~\ref{tab:sink}) explains the unexpected result of the error analysis, E9 fine-tunes the best backbone (E6 compares different backbones), E10 adds a backbone trained without labels or language, E11 measures
+calibration:
+
+\begin{inlinetable}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash\hsize=1.184\hsize}X>{\raggedright\arraybackslash\hsize=0.816\hsize}X@{}}
+\toprule
+\textbf{Exp.} & \textbf{Hypothesis (short)} & \textbf{Outcome} \\
+\midrule
+E1 prompts & The word \emph{texture} gives the biggest jump; class descriptions add +2 to +4 points. & wrong: \emph{texture} ±0; descriptions +8 to +10 \\
+E2 zero-shot models & Bigger is better; LAION-2B > OpenAI data; even the best stays ≥ 20 points below a full probe. & mostly: data ≥ size \\
+E3 label efficiency & 1-shot probe < zero-shot; crossover at 2 to 4 shots; later for stronger zero-shot models. & yes: k* = 4 (8 for SigLIP) \\
+E4 text prior & Using the text classifier as a prior removes the low-shot dip: +5 to +10 at 1 shot, ≈ 0 at 60. & yes, 2× bigger: +20 \\
+E5 no language & ConvNeXt-B (ImageNet-22k) features ≈ CLIP B/16 features (± 2). & stronger: better at every k \\
+E6 fine-tuning & +3 to +6 over the probe at 100× the cost; no gain at 4 shots. & mostly: CLIP +4.6, ConvNeXt +1.2 (n.s.); ×25 GPU (×75 with lr search) \\
+E7 forgetting & Fine-tuning drops zero-shot on Pets from ≈ 88~\% to < 70~\%; WiSE-FT (α = 0.5) recovers it. & wrong: Pets −3.6 only; α = 0.7 keeps DTD \\
+E9 fine-tune SigLIP & Fine-tuning the best backbone adds +1.5 to +2.5 over its probe, less than for CLIP. & wrong: −0.6 (n.s.) \\
+E10 no labels & Self-supervised DINOv2 B/14 features: ≈ 82~\% at 60 shots (between ConvNeXt-B and SigLIP), ≈ 46~\% at 1 shot. & yes: 82.6 / 46.6 \\
+E11 calibration & Fine-tuned models are overconfident, probes calibrated; one temperature (val) removes most of it. & half: plain probes \emph{under}-confident \\
+\bottomrule
+\end{tabularx}
+\end{inlinetable}
+
+\section{Method}
+
+\paragraph{Data and splits.} \texttt{tanganke/dtd} (split 1): 80 train and 40 test images per class. We split the training set
+into train 60/class (2,820) and val 20/class (940), stratified, fixed seed (\texttt{splits/dtd\_split.json}). Every choice
+(prompt set, regularisation, mixing weight, learning rate, epoch) is made on val; test is used once per configuration. Few-shot support sets: k ∈ \{1, 2, 4, 8, 16, 32, 60\} per class, 5 seeds (k = 60 is the full pool).
+Classes are balanced, so accuracy is also mean per-class accuracy; with 1,880 test images one standard error is
+≈ 0.9 points at 80~\%.
+
+\paragraph{Models} (none from the hands-on). Three OpenAI CLIP ViTs of growing size (B/32, B/16, L/14) to isolate \emph{size};
+CLIP B/32 trained on LAION-2B to isolate \emph{data} at fixed architecture; SigLIP B/16 (WebLI, sigmoid loss) as the
+strongest public base-size VLM; ConvNeXt-B (ImageNet-22k) and ConvNeXt-T (ImageNet-1k) as label-supervised
+backbones without language (as CNNs, they also allow standard Grad-CAM); DINOv2 ViT-B/14 (self-supervised,
+LVD-142M, 224 px; E10) as a backbone with neither labels nor language.
+
+\paragraph{Methods.} \emph{Zero-shot}: cosine similarity to the mean embedding of each class's prompts (5 prompt sets, E1).
+\emph{Linear probe}: multinomial logistic regression on frozen L2-normalised features, full-batch L-BFGS, L2 strength
+λ chosen on val (13 values, 1e-6 to 1). \emph{Text prior} (E4): (a) mix the log-probabilities of probe and zero-shot with a
+weight β chosen on val; (b) penalise $\|W - s\cdot W_\text{text}\|^2$ instead of $\|W\|^2$, i.e. regularise \emph{towards} the zero-shot
+classifier. \emph{Fine-tuning} (E6): all weights, AdamW, warm-up + cosine, random-resized-crop and flips, fp16, 15 epochs at
+k = 60, learning rate from 3 values and epoch picked on val; CLIP and SigLIP start from a cosine head initialised with the text
+classifier (so epoch 0 \emph{is} zero-shot), ConvNeXt from a new head. \emph{WiSE-FT} (E7): $\theta(\alpha) = (1 - \alpha)\, \theta_\text{zero-shot} +
+\alpha\, \theta_\text{fine-tuned}$. Every run is logged (CSV/JSONL, TensorBoard for fine-tuning).
+
+\paragraph{Compute budget and why these experiments.} All images are embedded once per model (≈ 5k images, seconds to a
+minute on a T4) and E1 to E5 run on cached features in seconds each, which makes 5 seeds × 7 shot counts × 7 models
+affordable. GPU-hours are used only for the experiments that need them (E6, E7): ≈ 1.8 T4-hours for 16 fine-tuning runs, ≈ 5.5 hours of
+Colab T4 time in total (feature extraction, benchmark and WiSE-FT included). E9 to E11 ran later on a local AMD 7900 XTX
+(bf16; E9: 6 runs, ≈ 21 min); E9’s T4 cost is estimated with a benchmark of both models on that GPU.
+
+\section{Results}
+
+\subsection{How accurate is zero-shot? (E1, E2)}
+
+\noindent
+\begin{minipage}[t]{0.514\linewidth}
+  \vspace{0pt}
+  \centering
+  \includegraphics[width=\linewidth]{figures/e1_prompts.pdf}
+  \captionof{figure}{Zero-shot test accuracy by prompt set. Class names alone are not the worst prompt, the word \emph{texture} does not help OpenAI CLIP, and one-line class descriptions help most.}
+  \label{fig:e1}
+\end{minipage}\hfill
+\begin{minipage}[t]{0.466\linewidth}
+  \vspace{0pt}
+  \paragraph{Prompts matter more than model size.} Adding a one-line visual description to CLIP's 8 DTD templates gives
+  +9.7 points for B/16 (we predicted +2 to +4) and makes B/16 as good as L/14 with plain templates. The gain is
+  not uniform: per class it ranges from +82 (\emph{lacelike} 0 → 82~\%) to −22 (\emph{braided}, \emph{pleated}, \emph{sprinkled}),
+  and it shrinks as the model gets stronger (SigLIP +1.4). The word \emph{texture}, which we expected to give the biggest gain,
+  does not help OpenAI CLIP (44.5 → 43.0). Some classes stay near 0~\% with any prompt because their names are
+  near-synonyms: all 40 \emph{dotted} test images are predicted as \emph{polka-dotted}, 36/40 \emph{banded} as \emph{striped}.
+
+  \paragraph{Data matters as much as size.} Zero-shot (best prompts): B/32 52.5, B/16 54.5, L/14 59.8, LAION B/32 59.7,
+  SigLIP B/16 66.1. LAION's B/32 equals OpenAI's L/14 at a quarter of the compute; SigLIP is 6 points higher.
+\end{minipage}
+
+\subsection{How much do labels help? (E3, E4, E5)}
+
+\begin{figure}[htbp]
+  \centering
+  \begin{minipage}[t]{0.492\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/e3_label_efficiency.pdf}
+    \caption{Linear probe vs labelled images per class (mean ± std, 5 seeds);
+    dotted lines: zero-shot of the VLM of the same colour.}
+    \label{fig:e3}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{0.492\linewidth}
+    \centering
+    \includegraphics[width=\linewidth]{figures/e4_prior_clip_b16_openai.pdf}
+    \caption{CLIP B/16: the zero-shot classifier as a prior removes the
+    few-shot dip; at 60 shots all three are within noise.}
+    \label{fig:e4}
+  \end{minipage}
+\end{figure}
+
+\paragraph{One label is worse than none.} A 1-shot probe is 18 to 21 points \emph{below} zero-shot for every VLM. Four images per
+class (188 in total) are needed to beat CLIP's zero-shot, eight for SigLIP's. Seed standard deviation is 2 to 3 points
+at k = 1 and < 1.5 from k = 4. With all labels the probe adds +18 to +24 points over zero-shot for every VLM
+(SigLIP 84.5~\%, L/14 81.3~\%, B/16 76.9~\%).
+
+\paragraph{The text classifier is a useful prior.} Regularising the probe towards the zero-shot weights (E4) gives +20 to +23
+points at k = 1 over a plain probe, and is better than zero-shot already at k = 1 (B/16: 57.1 vs 54.5 at 1 shot;
+SigLIP: 68.7 vs 66.1). The per-class prior beats a global log-probability mix by 1 to 2 points for k ≥ 2. At k = 60 the
+three variants are within 1 point, and this is noise: for B/16, two values of λ tie exactly on val (738/940) and differ
+by 1.9 points on test. We checked that the probes are converged (refits with 10× more L-BFGS iterations and a wider λ
+grid change < 0.5 points, \texttt{scripts/10\_probe\_checks.py}).
+
+\paragraph{Language is not what makes the features good.} The ImageNet-22k ConvNeXt-B (no language) beats CLIP B/16 features at
+every k (80.6 vs 76.9 at k = 60, +7 at k = 1) and equals CLIP L/14; ImageNet-1k ConvNeXt-T is 7 points lower. For OpenAI
+CLIP the advantage on DTD is only zero-shot and the text prior at small k. SigLIP is the exception: its features are
+the best at every k.
+
+\paragraph{Labels are not needed either (E10).} Self-supervised DINOv2 B/14 features (no labels, no text) give 82.6~\% at k = 60, as
+predicted between ConvNeXt-B (+2.0 [0.4, 3.7]) and SigLIP (−1.9 [−3.5, −0.3]), and 46.6~\% at k = 1, the same as SigLIP
+(45.4). Captions give both the worst and the best features (CLIP B/16, SigLIP), so the type of supervision does not determine the ranking. Caveat: DINOv2’s pretraining set was built by retrieving ≈ 1 M web images similar to DTD's own
+training split (Oquab et al., Table 15): no DTD labels, but DTD-like data.
+
+\subsection{What does end-to-end training add, and at what cost? (E6, E7)}
+
+\paragraph{Fine-tuning helps CLIP, barely helps ConvNeXt, and stays below a better frozen backbone (E6).} With all
+labels, fine-tuning CLIP B/16 end to end (lr chosen on val from 3 values, Figure~\ref{fig:curves}) reaches 81.5 ± 0.6~\% (3 seeds),
++4.6 over its linear probe (paired bootstrap, seed 0: +4.0 [2.2, 5.8]). ConvNeXt-B gains only +1.2 (80.6 → 81.8 ± 0.8; seed 0:
++1.2 [−0.3, 2.8], not significant), so the two fine-tuned models end at the same accuracy, and both stay ≈ 3 points
+below a linear probe on frozen SigLIP features (84.5; seed 0: −3.6 [−5.1, −2.0] for CLIP, −2.7 [−4.3, −1.0] for ConvNeXt). The gain also depends on the number of labels (Table~\ref{tab:e6}): at 4 shots
+fine-tuning only equals the probe with the text prior, at 16 shots it adds 2.7 points.
+
+\paragraph{Fine-tuning the best backbone adds nothing (E9).} With the same recipe (lr from \{1e-6, 3e-6, 1e-5, 3e-5\}, 3e-6 chosen
+on val), SigLIP B/16 reaches 83.9 ± 0.5~\%, the same as its probe (seed 0: 0.0 [−1.4, 1.4]) and below the probe with
+the text prior (85.1). We predicted +1.5 to +2.5. The better the frozen features, the less end-to-end training adds:
++4.6 for CLIP B/16 (probe 76.9), +1.2 for ConvNeXt-B (80.6), −0.6 for SigLIP (84.5). It only \emph{looks} better on val
+(85.0 vs 83.6), and that value is the best of 60 checkpoints (4 lrs × 15 epochs) on 940 images.
+
+\begin{table}[htbp]
+  \centering
+  \caption{E6 and E9: what end-to-end training adds (mean ± std over seeds: 5 for probes at k < 60, 3 for
+  fine-tuning; k = 60 probes use all labels and have no sampling noise). GPU time on a T4 for one run, lr search not
+  included; * estimated (E9 ran on an AMD 7900 XTX).}
+  \label{tab:e6}
+  \footnotesize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{test \%} & \textbf{probe} & \textbf{probe + text prior} & \textbf{fine-tune} & \textbf{GPU-s, fine-tune / probe} \\
+    \midrule
+    CLIP B/16, k = 4 & 56.6 ± 0.9 & 64.6 ± 0.7 & 64.9 ± 0.3 & 150 / 9 \\
+    CLIP B/16, k = 16 & 69.2 ± 0.7 & 70.8 ± 0.7 & \textbf{73.5 ± 0.5} & 260 / 11 \\
+    CLIP B/16, k = 60 & 76.9 & 77.6 & \textbf{81.5 ± 0.6} & 446 / 20 \\
+    ConvNeXt-B (IN-22k), k = 60 & 80.6 & – & 81.8 ± 0.8 & 672 / 21 \\
+    SigLIP B/16, k = 60 (E9) & \textbf{84.5} & \textbf{85.1} & 83.9 ± 0.5 & 430* / 19 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Cost.} One fine-tuning run takes 450 (CLIP) to 670 (ConvNeXt) T4 GPU-seconds, 23 to 32× the probe, whose ≈ 20 s
+are almost all spent embedding the images once (Figure~\ref{fig:cost}). Choosing the learning rate needs 3 such runs, while the
+probe's λ search runs on cached features in 2 to 3 s; with it fine-tuning is ≈ 70 to 100× more expensive, as predicted.
+Peak GPU memory is 3.6 to 3.9× that of inference (4.5 / 5.8 GB vs 1.3 / 1.5 GB), not the 10× we predicted (fp16,
+batch 32, base-size models).
+
+\begin{figure}[htbp]
+  \begin{minipage}[b]{0.56\linewidth}
+  \includegraphics[width=\linewidth]{figures/e6_cost_accuracy.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.41\linewidth}
+  \caption{Test accuracy with all labels against T4 GPU time to get the
+  test predictions (embedding + probe fit, or one fine-tuning run; log scale; SigLIP fine-tuning estimated). The best
+  point is a probe, not a fine-tuned model.}
+  \label{fig:cost}
+  \end{minipage}
+\end{figure}
+
+\paragraph{Forgetting is small, and weight averaging removes most of it (E7).} Fine-tuning CLIP B/16 on DTD lowers its zero-shot
+accuracy on Oxford-IIIT Pets (37 breeds, 3,669 test images) from 89.1~\% to 85.4~\%, far less than the drop below 70~\% we
+predicted. Averaging the weights of the zero-shot and fine-tuned encoders (WiSE-FT, Figure~\ref{fig:wise} in Appendix~\ref{app:figs}) with α = 0.7 keeps the
+full DTD gain (81.1 vs 81.0) and halves the Pets loss (87.4); α = 0.5 keeps Pets within 0.7 points but loses 4 points on DTD (we predicted 1 to 2). The fine-tuned image encoder also stays compatible with the text encoder: with the
+\emph{original} text classifier as head it is as accurate on DTD as with its own trained head (81.2 vs 81.0). Our interpretation:
+with a small learning rate ($10^{-5}$), 1,320 steps and a head initialised from the text classifier, fine-tuning
+moves the encoder only a little, mostly along directions that matter for textures.
+
+\section{Error analysis of the best model}
+
+Among E1 to E7 and E10 the best model on val is the SigLIP B/16 linear probe with all labels (val 83.6~\%; next: SigLIP
+with the text prior 82.9, CLIP L/14 probe 82.8, DINOv2 probe 82.4, fine-tuned ConvNeXt-B 82.2 and CLIP B/16 82.0). Test accuracy 84.5~\%, 292
+errors, top-3 accuracy 96.2~\%. E9’s fine-tuned SigLIP (run later) is higher on val (85.0, best of 60 checkpoints) but not
+on test (83.9); we keep the probe and compare the two below.
+
+\paragraph{Confusions.} The errors are concentrated: 10 class pairs out of 1,081 account for 28~\% of them, and the top ones are
+near-synonyms: \emph{banded / lined} 16, \emph{dotted / polka-dotted} 12, \emph{blotchy / stained} 8, \emph{smeared / stained} 8,
+\emph{braided / woven} 7, \emph{spiralled / swirly} 7, \emph{grid / meshed} 7 (full matrix in Appendix~\ref{app:figs}). The worst classes are
+\emph{blotchy} (52.5~\%), \emph{stained} (57.5~\%), \emph{pitted} (62.5~\%) and \emph{lined} (65~\%). Figure~\ref{fig:typical} shows the most frequent
+confusions next to a training image of each class: for \emph{dotted / polka-dotted} the two training sets disagree on
+what the words mean (big regular dots appear in both), so the confusion happens in both directions.
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.95\linewidth]{figures/ea_typical_errors.png}
+  \caption{The 8 most frequent confusions
+  (top: the most confident test error of that pair; middle: a training image of the true class; bottom: of the predicted
+  class).}
+  \label{fig:typical}
+\end{figure}
+
+\paragraph{Error taxonomy.} We sampled 60 of the 292 errors at random (seed 0) and assigned each to one kind, applying the rules
+in this order (definitions in \texttt{scripts/12\_error\_taxonomy.py}, contact sheets in \texttt{results/\allowbreak dtd/\allowbreak error\_analysis/}):
+
+\begin{inlinetable}
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}Xrrr@{}}
+\toprule
+\textbf{Kind} & \textbf{Rule / typical case} & \textbf{n} & \textbf{median conf.} & \textbf{true in top-3} \\
+\midrule
+look-alike classes & class definitions overlap and differ by degree (stripe width, dot size): \emph{lined → banded} & 27 & 0.46 & 70~\% \\
+multi-texture & the image shows both textures, the label names one: knitted sweater with flecks & 14 & 0.41 & 79~\% \\
+object / scene & texture on an object or in a scene: striped bug, mine shaft, desert stones & 8 & 0.25 & 75~\% \\
+atypical / synthetic & valid but unusual example: rendered patterns, meringue as \emph{bumpy} & 7 & 0.23 & 86~\% \\
+label doubtful & image fits the predicted class's definition better than its own label & 3 & 0.42 & 100~\% \\
+image quality & dark, low-contrast image & 1 & 0.55 & 0~\% \\
+\bottomrule
+\end{tabularx}
+\end{inlinetable}
+
+Three quarters of the errors (look-alike, multi-texture, doubtful label: 44/60) are not visual failures but
+consequences of forcing one adjective per image from an overlapping vocabulary; they come with low confidence (median
+0.42 vs 0.83 for correct predictions) and the true class is usually in the top 3. Errors are easy to detect: predictions
+with confidence ≥ 0.9 (29~\% of the test set) are 99.8~\% correct. More training data would not fix most of them; a
+multi-label evaluation (DTD has joint attribute annotations) or merging near-synonym classes would. The errors are
+also largely the same across models: 188 of the 292 are errors of the fine-tuned ConvNeXt-B too (53 expected if
+independent; 123 with the same wrong label), and 167 test images are wrong for all three of our best models. The fine-tuned SigLIP makes exactly as many errors as the probe (292), 197 of them shared (134 with the same wrong
+label; 45 expected if independent). Fine-tuned models are, however, much more confident when wrong: 51~\% of
+ConvNeXt-B's and 26~\% of fine-tuned SigLIP's errors have confidence > 0.9, against 0.3~\% for the probe
+(\texttt{results/dtd/error\_overlap.json}).
+
+\paragraph{Calibration (E11).} Fine-tuned models and probes are both miscalibrated, in opposite directions (Table~\ref{tab:calib}: expected calibration
+error, ECE, over 15 confidence bins; T = one temperature per model, fitted on val by NLL; Guo et al., 2017).
+Fine-tuned models are overconfident (confidence 91 to 94~\% at 81 to 85~\% accuracy), as predicted; the plain VLM probes are underconfident by a similar amount (CLIP B/16: 62~\% at 77~\%), which we did not predict: λ is chosen for accuracy, and the L2
+penalty on unit-norm features keeps the logits small. The text prior inherits the zero-shot logit scale and is
+calibrated. Where T could be fitted, it brings ECE to 2 to 5 (floor ≈ 2 on 1,880 images); after it, the SigLIP probe and the fine-tuned
+SigLIP have as many errors above 0.9 confidence (10 vs 8~\%): the difference seen in E9 is mostly one global scale factor
+(Figure~\ref{fig:rel}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{E11: ECE on test (k = 60), as trained → after temperature scaling. ↑ / ↓: mean confidence > 3 points
+  above / below accuracy. n/a: no local checkpoint, so no val logits to fit T (seeds 1, 2 reuse seed 0’s T).}
+  \label{tab:calib}
+  \footnotesize
+  \begin{tabular}{@{}lrrrr@{}}
+    \toprule
+    \textbf{ECE (\%)} & \textbf{zero-shot} & \textbf{probe} & \textbf{probe + text prior} & \textbf{fine-tuned (3 seeds)} \\
+    \midrule
+    CLIP B/16 & 7.7↑ → 3.2 & 15.2↓ → 2.8 & 3.4 → 3.4 & 12.4↑ → n/a \\
+    SigLIP B/16 & 11.4↑ → 4.6 & 14.2↓ → 2.9 & 3.9↑ → 2.1 & 7.3↑ → 2.3 \\
+    ConvNeXt-B (IN-22k) & – & 6.4↑ → 3.9 & – & 11.5↑ → 5.2 \\
+    DINOv2 B/14 (E10) & – & 3.6 → 2.5 & – & – \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{Visual explanations.} Figure~\ref{fig:explain} shows three correct and three wrong predictions. For the ViT we use the attention
+of SigLIP's pooling head (SigLIP has no CLS token: a learned query attends over all patch tokens), attention rollout
+(Appendix~\ref{app:figs}), token Grad-CAM (last block) and, as a check that does not use the model's internals, occlusion; for
+the CNN, Grad-CAM on the last stage of the fine-tuned ConvNeXt-B.
+The attention (row 2) and, for confident predictions, the token Grad-CAM (row 3) are dominated by the same 1 to 3
+isolated patches; we explain why below. Occlusion gives readable maps, and they explain the errors: the \emph{meshed}
+lace is called \emph{lacelike} because of the embroidered roses, not the mesh; the \emph{flecked} sweater is called \emph{knitted}
+because of the knit seam; for the correct \emph{chequered} cube, the flat top face (an undistorted chequerboard) matters most.
+The errors are not caused by background or spurious context: the model looks at a texture that is really there, but
+not the one the label names (the \emph{multi-texture} kind of the taxonomy).
+The fine-tuned ConvNeXt-B makes the same six errors, with the same wrong labels at confidence ≥ 0.99, and its Grad-CAM agrees with SigLIP's occlusion: \emph{lacelike} on
+the roses, while its map for the true class \emph{meshed} lies on the mesh.
+
+\begin{figure}[htbp]
+  \begin{minipage}[b]{0.67\linewidth}
+  \includegraphics[width=\linewidth]{figures/explain_compact.pdf}
+  \end{minipage}\hfill
+  \begin{minipage}[b]{0.31\linewidth}
+  \caption{Visual explanations on 3 correct (green) and 3 wrong (red)
+  test images of the SigLIP probe. Row 2: attention of SigLIP's pooling head, nearly the same in every image (one of two
+  fixed border patches). Row 3: token Grad-CAM for the predicted class. Row 4: occlusion, drop in log p(predicted class)
+  when a 48 px patch is greyed out. Row 5: Grad-CAM of the fine-tuned ConvNeXt-B for its own prediction (frame: green = correct). All maps are min-max normalised per image.}
+  \label{fig:explain}
+  \end{minipage}
+\end{figure}
+
+\paragraph{Unexpected result: the attention map is the same for every image.} We expected the pooling attention to point at the
+texture. It does not: in 86~\% of the 1,880 test images the most-attended patch is the \emph{same position} (row 9,
+column 13, on the right border), and in 99.8~\% it is one of two fixed positions. The
+token there is nearly the same vector in every image (mean pairwise cosine 0.985, vs 0.17 for random
+tokens) and takes a median 18~\% of the attention. Our first explanation was the ``register'' effect of
+Darcet et al. (2024): large ViTs reuse a few background tokens as global memory, so they should carry the class
+information. We tested it by re-pooling with tokens removed from the attention (\texttt{scripts/11\_siglip\_artifacts.py},
+Table~\ref{tab:sink}).
+
+\begin{table}[htbp]
+  \centering
+  \caption{Re-pooling the same last-layer tokens with some tokens masked out of the pooling attention (test \%;
+  the probe is refit on train with λ chosen on val; chance = 2.1~\%).}
+  \label{tab:sink}
+  \footnotesize
+  \begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+    \toprule
+    \textbf{SigLIP pooling over} & \textbf{zero-shot} & \textbf{probe (refit)} & \textbf{cos to original} \\
+    \midrule
+    all 196 tokens (original) & 66.1 & 84.5 & 1.00 \\
+    all but the 1 / 2 / 4 most-attended & 65.9 / 65.4 / 66.0 & 84.5 / 84.6 / 84.4 & 0.99 / 0.98 / 0.97 \\
+    all but 4 random tokens & 66.2 & 84.2 & 1.00 \\
+    only the 4 most-attended & \textbf{2.6} & 57.5 & 0.73 \\
+    only the 4 highest-norm & 9.0 & 68.2 & 0.69 \\
+    only 4 random tokens & 53.4 & 71.9 & 0.78 \\
+    \bottomrule
+  \end{tabularx}
+\end{table}
+
+The hypothesis is wrong. Removing the most-attended tokens changes nothing (≤ 0.7 points zero-shot, ≤ 0.2 probe:
+noise), and pooling \emph{only} from them gives chance-level zero-shot (2.6~\%), while 4 random patches still give 53~\%
+(Table~\ref{tab:sink}). These tokens are not a memory of the image but an \emph{attention sink}: a near-constant vector that absorbs a
+large share of the attention and therefore adds almost the same offset to every embedding, which the classifier
+ignores. The class evidence is spread thinly over the ≈ 190 texture patches, which is what a texture classifier should
+use, but it means that the attention map of this model is not an explanation: it shows where the weight goes, not
+what decides. The same tokens also dominate token Grad-CAM for confident predictions (Figure~\ref{fig:explain}, row 3): Grad-CAM
+multiplies the gradient with the activations, and these tokens have ≈ 5× the median norm, so their product is largest even when their gradient is small. For this model only perturbation-based maps (occlusion, deletion tests like
+Table~\ref{tab:sink}) gave explanations we could check.
+
+\section{Limitations}
+
+\begin{itemize}
+  \item \textbf{One split, small test set.} DTD has 10 train/test splits; we used only split 1. With 40 test images per
+  class one standard error is ≈ 0.9 points, and paired-bootstrap intervals (\texttt{results/dtd/significance.csv}) show that
+  differences below ≈ 1.5 points (e.g. prior vs probe at k = 60, ConvNeXt-B vs CLIP L/14) are not resolved.
+  \item \textbf{Fine-tuning was explored narrowly.} Three base-size backbones, 3 to 4 learning rates, 15 epochs, one augmentation
+  recipe, 3 seeds. CLIP L/14 does not fit a batch of 32 on a T4, so ``fine-tuning does not beat the best probe'' is shown
+  only for base-size models; parameter-efficient methods (LoRA, prompt tuning) were not tried. E9 ran on another GPU
+  (AMD, bf16) and its T4 cost is an estimate.
+  \item \textbf{Prompts contain human knowledge.} The descriptions that make zero-shot +10 points better were written by an LLM from
+  the class names and chosen as a set on val; we do not separate ``the model knows textures'' from ``the description
+  names the visual cue''.
+  \item \textbf{Backbone comparisons are between checkpoints}, not between supervision types: ConvNeXt-B vs CLIP B/16 differ in
+  architecture, data size and resolution handling as well as in the use of language. DINOv2 (E10) ran at 224 px only,
+  and its pretraining data was curated with DTD's train split as queries.
+  \item \textbf{Calibration} (E11): the binned ECE has a floor of 1 to 3 points on 1,880 images, and T could be fitted only where a
+  checkpoint was kept (seed 0 of two models).
+  \item \textbf{Cost} is GPU time on one T4 (fp16, synthetic-input throughput, which matched the real runs: 104 vs 106 img/s for
+  CLIP B/16); other GPUs, batch sizes or mixed-precision settings change the ratios.
+  \item \textbf{Forgetting} is measured only on Pets, which is far from DTD; on a more similar task it could be larger.
+  \item \textbf{Error taxonomy} is one annotator's judgement on 60 errors (≈ ±6 points of sampling error on a 45~\% share); the
+  categories overlap, and we resolved overlaps by a fixed rule order.
+  \item \textbf{Explanations} are shown for 6 to 12 images. Occlusion is coarse (48 px patches) and only measures single-patch
+  removal; apart from the masking experiment (Table~\ref{tab:sink}), no map was checked quantitatively.
+\end{itemize}
+
+\section{Conclusion}
+
+Do you still need to train? On textures, yes, but only a little, and a better pretrained model gives more than additional training. Zero-shot is 18 to 24 points below a trained probe, because DTD's class names are adjectives that the text
+encoder links only weakly to images; class descriptions recover up to 10 of them for OpenAI CLIP. A linear probe on frozen features
+recovers the rest for ≈ 20 GPU-seconds, and with the zero-shot classifier as a prior it beats zero-shot from the first
+label on. End-to-end fine-tuning adds +4.6 points to CLIP B/16 and +1.2 to ConvNeXt-B at 25 to 100× the cost, nothing at 4
+shots, and nothing to the best backbone (SigLIP: 83.9 vs 84.5 for its probe); it causes little forgetting (−3.6 on Pets, halved
+by WiSE-FT) but is overconfident (a plain probe is underconfident; one temperature fitted on val fixes both). The remaining errors are mostly shared across models and come from the label set
+(near-synonyms, images with two textures), so the next gain would come from the labels (multi-label evaluation, merged
+classes), not from the model. Practical recipe: choose the frozen backbone on a small labelled val set and fit a probe with
+the text prior; fine-tuning helps only a weaker backbone, so compute is better spent on comparing backbones. Finally, the best model's attention map shows
+an attention sink, not the evidence: attention maps should be checked against occlusion before they are trusted.
+
+\section*{References}
+% as in the Typst version: one run-in paragraph in a smaller font
+{\footnotesize
+Radford et al. \emph{Learning transferable visual models from natural language supervision} (CLIP), ICML 2021.
+Zhai et al. \emph{Sigmoid loss for language image pre-training} (SigLIP), ICCV 2023.
+Cimpoi et al. \emph{Describing textures in the wild} (DTD), CVPR 2014.
+Liu et al. \emph{A ConvNet for the 2020s} (ConvNeXt), CVPR 2022.
+Wortsman et al. \emph{Robust fine-tuning of zero-shot models} (WiSE-FT), CVPR 2022.
+Darcet et al. \emph{Vision transformers need registers}, ICLR 2024.
+Abnar \& Zuidema. \emph{Quantifying attention flow in transformers} (rollout), ACL 2020.
+Selvaraju et al. \emph{Grad-CAM}, ICCV 2017.
+Geirhos et al. \emph{ImageNet-trained CNNs are biased towards texture}, ICLR 2019.
+Menon \& Vondrick. \emph{Visual classification via description from large language models}, ICLR 2023.
+Oquab et al. \emph{DINOv2: learning robust visual features without supervision}, TMLR 2024.
+Guo et al. \emph{On calibration of modern neural networks}, ICML 2017.
+\par}
+
+% ------------------------------------------------------------------ appendices
+\clearpage
+\appendix
+
+\section{Experiment journal}\label{app:journal}
+{\small\sloppy
+\input{journal}
+\par}
+
+\section{LLM use}\label{app:llm}
+{\small\sloppy
+\input{llm_log}
+\par}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.92\linewidth]{figures/desc_check.png}
+  \caption{Training images of the two classes hurt most by the LLM-written
+  descriptions (LLM bug 6). DTD's \emph{interlaced} is mostly knotwork ornaments, not ``strips that weave over and under''.}
+  \label{fig:desc}
+\end{figure}
+
+\FloatBarrier
+\section{Additional figures}\label{app:figs}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/ea_confusion_matrix.png}
+  \caption{Confusion matrix of the SigLIP B/16 probe (all labels) on
+  the 1,880 test images, classes ordered alphabetically.}
+  \label{fig:cm}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/ea_attention_maps.png}
+  \caption{All 12 explained test images (6 confident correct, 6 confident
+  wrong) of the SigLIP probe, with every map we computed: pooling attention, attention rollout, token Grad-CAM for the
+  predicted and the true class, last-layer token norm, occlusion.}
+  \label{fig:att-full}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/ea_gradcam_convnext.png}
+  \caption{Grad-CAM (last stage) of the fine-tuned ConvNeXt-B on the
+  same 12 images, for its predicted and for the true class.}
+  \label{fig:gradcam-full}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\linewidth]{figures/e7_wiseft.pdf}
+  \caption{WiSE-FT for CLIP B/16 (fine-tuned with all labels, seed 0). Left: DTD
+  and Pets accuracy against the mixing weight α. Right: the same as a trade-off curve. α is not tuned on test: on val,
+  DTD accuracy increases up to α = 1.}
+  \label{fig:wise}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=\linewidth]{figures/e6_val_curves.pdf}
+  \caption{Fine-tuning with all labels (E6, E9): validation accuracy per epoch
+  for each learning rate (seed 0; the lr is chosen on the best val accuracy) and for two more seeds of the chosen lr.}
+  \label{fig:curves}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.85\linewidth]{figures/per_class_gain_clip_b16_openai.pdf}
+  \caption{CLIP B/16: per-class test accuracy gain of the
+  class descriptions over the 8 plain templates (E1).}
+  \label{fig:perclass}
+\end{figure}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.9\linewidth]{figures/e11_reliability.pdf}
+  \caption{E11: reliability diagrams of SigLIP B/16 on test (15 equal-width
+  confidence bins, bins with ≥ 10 images; fine-tuned: seed 0). Left: as trained; the plain probe lies above the diagonal
+  (underconfident), the zero-shot and fine-tuned models below it (overconfident). Right: after dividing the logits by one
+  temperature fitted on val.}
+  \label{fig:rel}
+\end{figure}
+
+\FloatBarrier
+\section{Reproducing the numbers}\label{app:repro}
+
+See \texttt{README.md}. Every number in this report is produced by \texttt{scripts/01} to \texttt{scripts/13} and \texttt{scripts/15} from the fixed split in
+\texttt{splits/}; raw logs and per-run results are in \texttt{results/dtd/}. \texttt{scripts/14\_wandb\_upload.py} uploads the same logs to
+Weights \& Biases.
+
+\end{document}

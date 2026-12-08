@@ -1,10 +1,9 @@
-"""E6: end-to-end fine-tuning (CLIP B/16 with zero-shot head init, or a timm ConvNeXt with a new head).
+"""E6: end-to-end fine-tuning (CLIP B/16 or SigLIP B/16 with zero-shot head init, or a timm ConvNeXt with a new head).
 
 Epoch picked on val. Logs every epoch to results/dtd/finetune/<tag>/history.jsonl and TensorBoard;
 summary.json holds accuracy and cost (wall time, peak GPU memory, throughput, trainable parameters).
 """
 import argparse
-import copy
 import math
 import os
 import sys
@@ -56,7 +55,7 @@ def main():
     ap.add_argument("--bs", type=int, default=32)
     ap.add_argument("--warmup", type=float, default=0.05, help="fraction of steps")
     ap.add_argument("--evals", type=int, default=15, help="number of val evaluations over the run")
-    ap.add_argument("--workers", type=int, default=min(8, os.cpu_count() or 2))
+    ap.add_argument("--workers", type=int, default=int(os.environ.get("CVHW_WORKERS", min(8, os.cpu_count() or 2))))
     ap.add_argument("--save_ckpt", action="store_true")
     ap.add_argument("--tag", default=None)
     args = ap.parse_args()
@@ -77,10 +76,13 @@ def main():
     ds_va = HFImages(*splits["val"], eval_transform(args.model), cache=c_tr)
     ds_te = HFImages(*splits["test"], eval_transform(args.model), cache=c_te)
     g = torch.Generator().manual_seed(args.seed)
-    dl_tr = DataLoader(ds_tr, batch_size=args.bs, shuffle=True, num_workers=args.workers, pin_memory=True,
-                       drop_last=len(ds_tr) > args.bs, generator=g, persistent_workers=True)
-    dl_va = DataLoader(ds_va, batch_size=128, num_workers=args.workers, pin_memory=True)
-    dl_te = DataLoader(ds_te, batch_size=128, num_workers=args.workers, pin_memory=True)
+    # E9 ran on a 16 GB machine with ROCm: pinned buffers and forked workers (each copies ~0.75 GB of the ROCm
+    # process) got the run OOM-killed, so it used --workers 0 and no pinning; results do not depend on either
+    pin = not torch.version.hip
+    dl_tr = DataLoader(ds_tr, batch_size=args.bs, shuffle=True, num_workers=args.workers, pin_memory=pin,
+                       drop_last=len(ds_tr) > args.bs, generator=g, persistent_workers=args.workers > 0)
+    dl_va = DataLoader(ds_va, batch_size=128, num_workers=args.workers, pin_memory=pin)
+    dl_te = DataLoader(ds_te, batch_size=128, num_workers=args.workers, pin_memory=pin)
 
     net, extra = build(args.model, classnames, dev)
     decay = [p for n, p in net.named_parameters() if p.requires_grad and p.ndim >= 2]
@@ -102,7 +104,8 @@ def main():
     rec = {"epoch": 0, "val_acc": va0, "val_loss": vl0}
     append_jsonl(rec, out / "history.jsonl")
     print(rec, flush=True)
-    best = (va0, 0, copy.deepcopy({k: v.cpu() for k, v in net.state_dict().items()}))
+    snap = lambda: {k: v.detach().clone() for k, v in net.state_dict().items()}  # best weights stay on the GPU
+    best = (va0, 0, snap())
 
     if dev.type == "cuda":
         torch.cuda.reset_peak_memory_stats()
@@ -138,7 +141,7 @@ def main():
             _, _, va, vl = evaluate(net, dl_va, dev)
             rec.update(val_acc=va, val_loss=vl)
             if va > best[0]:
-                best = (va, ep, copy.deepcopy({k: v.cpu() for k, v in net.state_dict().items()}))
+                best = (va, ep, snap())
         append_jsonl(rec, out / "history.jsonl")
         for kk, vv in rec.items():
             if kk not in ("epoch", "step"):
@@ -160,7 +163,7 @@ def main():
     if args.save_ckpt:
         ck = CACHE / "ckpt"
         ck.mkdir(parents=True, exist_ok=True)
-        torch.save({k: v.half() if v.is_floating_point() else v for k, v in best[2].items()}, ck / f"{tag}.pt")
+        torch.save({k: (v.half() if v.is_floating_point() else v).cpu() for k, v in best[2].items()}, ck / f"{tag}.pt")
     tb.close()
 
 

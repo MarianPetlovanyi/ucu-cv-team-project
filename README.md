@@ -12,13 +12,14 @@ our labels buy, and at what cost?
 ```
 src/cvhw/            library code
   data.py            DTD / Oxford-Pet loading, fixed val split, few-shot sampling, decoded-image cache
-  models.py          VLMs (HF transformers: CLIP, SigLIP), timm ConvNeXt backbones, CLIP classifier for fine-tuning
+  models.py          VLMs (HF transformers: CLIP, SigLIP), timm backbones (ConvNeXt, DINOv2), CLIP classifier for fine-tuning
   prompts.py         prompt sets (E1) and class descriptions
   probe.py           L-BFGS logistic-regression probes, text-prior probe, log-prob mixing
 scripts/
-  01_extract_features.py   cache frozen features of 7 backbones + zero-shot text classifiers       (GPU)
+  01_extract_features.py   cache frozen features of 8 backbones + zero-shot text classifiers       (GPU)
   02_zero_shot.py          E1 prompts, E2 VLM choice                                               (seconds)
-  03_probes.py             E3 few-shot probes, E4 zero-shot prior, E5 CLIP vs supervised features (minutes)
+  03_probes.py             E3 few-shot probes, E4 zero-shot prior, E5/E10 backbones without language (minutes;
+                           --models X replaces only X's rows of probes.csv)
   04_finetune.py           E6 one end-to-end fine-tuning run (CLIP B/16 or ConvNeXt-B)             (GPU, ~7-12 min on a T4)
   run_finetune_grid.py     E6 all runs: lr chosen on val at k=60 seed 0, then seeds 1-2, then CLIP k=4/16
   05_wiseft.py             E7 zero-shot transfer to Pets after fine-tuning, WiSE-FT interpolation (GPU)
@@ -30,6 +31,8 @@ scripts/
   11_siglip_artifacts.py   unexpected result: masking high-norm tokens in SigLIP's pooling        (CPU ~1 h / GPU)
   12_error_taxonomy.py     labels of 60 sampled errors (first pass by an LLM: check them!) + counts
   13_significance.py       paired bootstrap CIs for the key test-set differences                  (CPU)
+  14_wandb_upload.py       optional: upload the logged runs + result tables to Weights & Biases   (CPU)
+  15_calibration.py        E11 calibration: ECE, reliability bins, temperature scaling on val      (CPU; --ft_logits: GPU)
 colab/remote.sh      run the scripts on a Colab GPU through the `colab` CLI
 splits/dtd_split.json  the fixed train/val split (indices into tanganke/dtd train)
 results/dtd/         every run's output (CSV/JSON, per-epoch JSONL + TensorBoard logs for fine-tuning)
@@ -74,6 +77,24 @@ colab/remote.sh fetch_ckpt convnext_b_in22k_k60_s0_lr0.0001                     
 colab/remote.sh stop
 ```
 
+E9 (fine-tuning SigLIP B/16) ran later on a local AMD Radeon RX 7900 XTX with ROCm. A ROCm build of PyTorch goes in a
+separate environment (pass only the ROCm index, as above); `--workers 0` because forked data-loader workers of a ROCm
+process cost ≈ 0.75 GB RAM each and got runs OOM-killed on a 16 GB machine:
+
+```bash
+uv venv --python 3.12 .venv-rocm
+uv pip install --python .venv-rocm/bin/python torch==2.15.0 torchvision --index-url https://download.pytorch.org/whl/rocm10.0
+uv pip install --python .venv-rocm/bin/python -r requirements.txt
+.venv-rocm/bin/python scripts/08_benchmark.py --models clip_b16_openai siglip_b16_webli --out gpu_benchmark_7900xtx.csv
+CVHW_WORKERS=0 .venv-rocm/bin/python scripts/run_finetune_grid.py siglip_b16_webli        # E9: 4 lrs on val + 2 seeds, ~25 min
+.venv-rocm/bin/python scripts/01_extract_features.py --models dinov2_b14_lvd142m --workers 0   # E10: DINOv2 B/14 features, ~1 min
+.venv/bin/python scripts/03_probes.py --models dinov2_b14_lvd142m                              # E10: probes (CPU, 16 s), other rows kept
+CVHW_WORKERS=0 .venv-rocm/bin/python scripts/15_calibration.py --ft_logits                     # E11: val logits of the kept fine-tuned checkpoints
+```
+
+(The user must be in the `render` group for `/dev/kfd`; in a session started before joining it, prefix with
+`sg render -c "..."`.)
+
 CPU part (local):
 
 ```bash
@@ -84,14 +105,17 @@ $py scripts/10_probe_checks.py            # probe convergence check
 $py scripts/11_siglip_artifacts.py        # unexpected result (attention sink), ~1 h on CPU
 $py scripts/12_error_taxonomy.py          # taxonomy counts from the labels in LABELS (run after 06: it rewrites errors_sample.csv)
 $py scripts/13_significance.py            # paired bootstrap CIs
+$py scripts/15_calibration.py             # E11: calibration.csv, calibration_bins.csv (after 15 --ft_logits)
 $py scripts/07_figures.py                 # all figures and tables
+$py scripts/14_wandb_upload.py --project ucu-cv-dtd   # optional: logged runs, tables and figures to W&B (after `wandb login`)
 cd report && ../.venv/bin/python -c "import typst; typst.compile('report.typ', output='report.pdf')"
 ```
 
 Not in git (regenerable): `cache/` (frozen features, probe logits and fine-tuned checkpoints, ~280 MB; written by
 scripts 01, 03 and 04, or fetched with `colab/remote.sh fetch_cache`) and the `*.pt` maps in
 `results/dtd/error_analysis/` (written by 06). The fine-tuning runs' test logits are in git
-(`results/dtd/finetune/*/test_logits.pt`).
+(`results/dtd/finetune/*/test_logits.pt`), and so are the val + test logits that E11 recomputed from the two
+fine-tuned checkpoints kept locally (`results/dtd/calibration/ft_logits/`), so `15_calibration.py` runs without them.
 
 `CVHW_LIMIT=40` runs any script on a tiny subset (smoke test). The best model for the error analysis was chosen on
 val (`results/dtd/probes.csv`, `results/dtd/finetune/*/summary.json`).
@@ -105,3 +129,4 @@ val (`results/dtd/probes.csv`, `results/dtd/finetune/*/summary.json`).
 | siglip_b16_webli | SigLIP ViT-B/16 | different loss (sigmoid) and data |
 | convnext_b_in22k | ConvNeXt-B, ImageNet-22k supervised | label-supervised, no language; size of ViT-B |
 | convnext_t_in1k | ConvNeXt-T, ImageNet-1k supervised | smaller, less pretraining data |
+| dinov2_b14_lvd142m | DINOv2 ViT-B/14, self-supervised on LVD-142M (E10) | no labels and no language; run at 224 px like the official HF processor (timm's config says 518 px). Not the hands-on's ViT-S/14 |

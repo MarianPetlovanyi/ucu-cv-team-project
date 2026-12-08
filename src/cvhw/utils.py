@@ -18,6 +18,8 @@ RESULTS = ROOT / "results"
 def device() -> torch.device:
     """CUDA only if this torch build has kernels for the GPU (e.g. recent wheels dropped Pascal sm_61)."""
     if torch.cuda.is_available():
+        if torch.version.hip:  # ROCm build (AMD GPU): arch list holds gfx names, the wheel only loads on supported GPUs
+            return torch.device("cuda")
         major, minor = torch.cuda.get_device_capability(0)
         if f"sm_{major}{minor}" in torch.cuda.get_arch_list():
             return torch.device("cuda")

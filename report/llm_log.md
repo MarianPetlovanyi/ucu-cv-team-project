@@ -1,6 +1,6 @@
 # LLM usage log (source for the report's LLM appendix)
 
-Used: Claude (Claude Code) to scaffold the code and the Colab workflow, draft the class descriptions for E1, propose first-pass category labels for the error taxonomy (`scripts/12_error_taxonomy.py`; every label must be checked by a person against the contact sheets), and draft report text.
+Used: Claude Code (as an agent) to write and run the code and experiments (including E9 to E11), draft the class descriptions for E1, propose first-pass category labels for the error taxonomy (`scripts/12_error_taxonomy.py`; every label must be checked by a person against the contact sheets), and draft and edit the report text, including the LaTeX version. All hypotheses were written before running; all numbers come from the logged runs.
 Every item below is a real mistake made by the LLM during this project and how it was caught.
 
 1. **Wrong PyTorch build installed.** Suggested `uv pip install --index-url <cpu> --extra-index-url <pypi> torch`.
@@ -42,3 +42,20 @@ Every item below is a real mistake made by the LLM during this project and how i
    logged throughput says otherwise: 104 img/s in the real runs vs 106 img/s in the synthetic GPU benchmark, so the runs
    were GPU-bound. Caught by comparing `train_img_per_s` in `results/dtd/finetune/*/summary.json` with
    `results/dtd/cost/gpu_benchmark.csv`; the sentence was replaced.
+9. **Incomplete `requirements.txt`.** The LLM-written requirements did not list `sentencepiece`, which the SigLIP
+   tokenizer needs. The original environment had it only by accident (installed as a dependency of another package),
+   so every script worked until E9 created a fresh environment for the AMD GPU and loading SigLIP failed with
+   `SiglipTokenizer requires the SentencePiece library`. Fixed in `requirements.txt`.
+10. **"Data-loader workers are free".** For E9 on a 16 GB machine with ROCm, the LLM restarted the first OOM-killed run
+    with fewer workers and no pinned memory, assuming the main process was the problem. The run was killed again at the
+    same epoch. Logging the free RAM every few seconds during a short run showed the real cause: each forked worker
+    (two for training, two more for every validation pass) cost ≈ 0.75 GB, because it copies part of the ROCm process.
+    Fixed by loading in the main process (`--workers 0`, measured 450 img/s on one core) and keeping the best
+    weights on the GPU instead of in host RAM.
+11. **A `--models` option that deletes the other models' results.** For E10 (DINOv2, added on the last day) the plan
+    was to run the LLM-written `scripts/03_probes.py --models dinov2_b14_lvd142m`. The script accepted a subset of
+    models but wrote `probes.csv` from the rows of *this* run only, so it would have replaced the 532 rows of the seven
+    other backbones (the source of every E3 to E5 table and figure) with the 31 DINOv2 rows. Re-running all models to
+    restore them was not a safe fix either: E4 showed that λ ties on val can flip between runs and move a test number by
+    1.9 points. Caught by reading the script before running it; it now replaces only the rows of the models it ran, and
+    we checked that the first 532 lines of `probes.csv` are byte-identical after the E10 run.

@@ -47,11 +47,12 @@ def main(B=10_000):
     preds = {}
     for key in ("clip_b16_openai", "siglip_b16_webli", "clip_l14_openai"):
         preds[f"{key} zero-shot"] = zero_shot_pred(key)
-    for key in ("clip_b16_openai", "siglip_b16_webli", "clip_l14_openai", "convnext_b_in22k"):
-        preds[f"{key} probe"] = probe_pred(key, "probe")
+    for key in ("clip_b16_openai", "siglip_b16_webli", "clip_l14_openai", "convnext_b_in22k", "dinov2_b14_lvd142m"):
+        if (CACHE / "logits" / "dtd" / f"{key}_k60.pt").exists():
+            preds[f"{key} probe"] = probe_pred(key, "probe")
     for key in ("clip_b16_openai", "siglip_b16_webli"):
         preds[f"{key} prior"] = probe_pred(key, "prior")
-    for model in ("clip_b16_openai", "convnext_b_in22k"):
+    for model in ("clip_b16_openai", "convnext_b_in22k", "siglip_b16_webli"):
         for seed in (0, 1, 2):
             t = chosen_tag(model, seed)
             if t:
@@ -70,6 +71,14 @@ def main(B=10_000):
         ("convnext_b_in22k fine-tune s0", "convnext_b_in22k probe"),
         ("siglip_b16_webli probe", "convnext_b_in22k fine-tune s0"),
         ("siglip_b16_webli probe", "clip_b16_openai fine-tune s0"),
+        # E9 (added 2 Dec): fine-tuning the best backbone
+        ("siglip_b16_webli fine-tune s0", "siglip_b16_webli probe"),
+        ("siglip_b16_webli fine-tune s0", "siglip_b16_webli prior"),
+        ("siglip_b16_webli fine-tune s0", "convnext_b_in22k fine-tune s0"),
+        # E10 (added 8 Dec): self-supervised DINOv2 B/14 features (no labels, no language)
+        ("dinov2_b14_lvd142m probe", "convnext_b_in22k probe"),
+        ("dinov2_b14_lvd142m probe", "siglip_b16_webli probe"),
+        ("dinov2_b14_lvd142m probe", "clip_b16_openai probe"),
     ]
     rng = np.random.default_rng(0)
     idx = rng.integers(0, len(y), size=(B, len(y)))
@@ -96,7 +105,7 @@ def error_overlap(y):
 
     out = {}
     logits = {"siglip probe": torch.load(CACHE / "logits" / "dtd" / "siglip_b16_webli_k60.pt")["probe"].float()}
-    for model in ("convnext_b_in22k", "clip_b16_openai"):
+    for model in ("convnext_b_in22k", "clip_b16_openai", "siglip_b16_webli"):
         t = chosen_tag(model, 0)
         if t:
             logits[f"{model} fine-tune s0"] = torch.load(RESULTS / "dtd" / "finetune" / t / "test_logits.pt")["logits"].float()
@@ -112,7 +121,9 @@ def error_overlap(y):
             both = err[a] & err[k]
             out[f"{a} & {k}"] = {"both_wrong": int(both.sum()), "same_wrong_label": int((both & (pred[a] == pred[k])).sum()),
                                  "expected_if_independent": float(err[a].mean() * err[k].mean() * len(y))}
-    out["all_wrong"] = int(np.logical_and.reduce(list(err.values())).sum())
+    first3 = [k for k in err if not k.startswith("siglip_b16_webli")]  # the three models of the original analysis
+    out["all_wrong"] = int(np.logical_and.reduce([err[k] for k in first3]).sum())
+    out["all_wrong_incl_siglip_fine-tune"] = int(np.logical_and.reduce(list(err.values())).sum())
     (RESULTS / "dtd" / "error_overlap.json").write_text(json.dumps(out, indent=1))
     print(json.dumps(out, indent=1))
 

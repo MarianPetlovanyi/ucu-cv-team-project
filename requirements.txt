@@ -2,6 +2,7 @@
 torch>=2.4
 torchvision>=0.19
 transformers>=4.45
+sentencepiece  # SigLIP tokenizer
 timm>=1.0
 datasets>=3.0
 scikit-learn
@@ -9,3 +10,4 @@ pandas
 matplotlib
 tensorboard
 typst  # report compilation
+wandb  # optional: only scripts/14_wandb_upload.py

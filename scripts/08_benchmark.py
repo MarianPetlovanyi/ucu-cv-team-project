@@ -2,8 +2,10 @@
 
 inference: images/s and peak memory, batch 64, autocast
 training : images/s and peak memory of a full AdamW step (forward + backward + update), batch 32, autocast
-Writes results/dtd/cost/gpu_benchmark.csv.
+Writes results/dtd/cost/gpu_benchmark.csv (the T4 numbers used for the cost table); `--out` writes another file, e.g.
+for the AMD 7900 XTX used for E9: `--models clip_b16_openai siglip_b16_webli --out gpu_benchmark_7900xtx.csv`.
 """
+import argparse
 import sys
 import time
 from pathlib import Path
@@ -30,15 +32,21 @@ def bench(fn, n_warm=3, n=10):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--models", nargs="*", default=FEATURE_MODELS)
+    ap.add_argument("--out", default="gpu_benchmark.csv")
+    a = ap.parse_args()
     dev = device()
     assert dev.type == "cuda", "benchmark needs a GPU"
     dt = amp_dtype()
     rows = []
-    for key in FEATURE_MODELS:
+    for key in a.models:
         if key in VLMS:
             vlm = VLM(key).to(dev)
             enc = vlm.encode_image
-            trainable = CLIPClassifier(vlm, torch.zeros(47, vlm.model.config.projection_dim)).to(dev) if VLMS[key][0] == "clip" else None
+            cfg = vlm.model.config
+            dim = getattr(cfg, "projection_dim", None) or cfg.vision_config.hidden_size  # SigLIP: no projection
+            trainable = CLIPClassifier(vlm, torch.zeros(47, dim)).to(dev)
         else:
             net = load_backbone(key).to(dev)
             enc = net
@@ -84,7 +92,7 @@ def main():
         torch.cuda.empty_cache()
     out = RESULTS / "dtd" / "cost"
     out.mkdir(parents=True, exist_ok=True)
-    pd.DataFrame(rows).to_csv(out / "gpu_benchmark.csv", index=False)
+    pd.DataFrame(rows).to_csv(out / a.out, index=False)
 
 
 if __name__ == "__main__":

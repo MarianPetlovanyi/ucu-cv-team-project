@@ -26,6 +26,18 @@ def test_matches_hf_processor(key):
     assert (ours - hf).abs().mean() < 0.05, (ours - hf).abs().mean()
 
 
+def test_dinov2_matches_hf_processor():
+    """E10: DINOv2 B/14 runs at 224 px like the official HF processor (timm's own config would say 518 px)."""
+    from transformers import AutoImageProcessor
+
+    rng = np.random.default_rng(0)
+    img = Image.fromarray(rng.integers(0, 255, (300, 451, 3), dtype=np.uint8))
+    ours = eval_transform("dinov2_b14_lvd142m")(img)
+    hf = AutoImageProcessor.from_pretrained("facebook/dinov2-base")(images=img, return_tensors="pt")["pixel_values"][0]
+    assert ours.shape == hf.shape == (3, 224, 224)
+    assert (ours - hf).abs().mean() < 0.05, (ours - hf).abs().mean()
+
+
 def test_few_shot_sets_are_nested_free_and_balanced():
     from cvhw.data import few_shot_indices
 

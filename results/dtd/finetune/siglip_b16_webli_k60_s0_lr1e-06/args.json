@@ -1,0 +1,14 @@
+{
+  "model": "siglip_b16_webli",
+  "k": 60,
+  "seed": 0,
+  "epochs": 15,
+  "lr": 1e-06,
+  "wd": 0.1,
+  "bs": 32,
+  "warmup": 0.05,
+  "evals": 15,
+  "workers": 0,
+  "save_ckpt": true,
+  "tag": "siglip_b16_webli_k60_s0_lr1e-06"
+}

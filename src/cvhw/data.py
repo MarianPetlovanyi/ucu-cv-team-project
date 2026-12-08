@@ -96,18 +96,25 @@ def decoded_cache(name: str, split: str, hf_ds, short: int = 384):
     d.mkdir(parents=True, exist_ok=True)
     fb, fs = d / f"{name}_{split}_{short}.npy", d / f"{name}_{split}_{short}_shapes.npy"
     if not fs.exists():
-        shapes, chunks = [], []
-        for ex in hf_ds:
-            im = ex["image"].convert("RGB")
-            w, h = im.size
+        def size(w, h):
             r = short / min(w, h)
-            if r < 1:
-                im = im.resize((round(w * r), round(h * r)), Image.BICUBIC)
-            a = np.asarray(im, dtype=np.uint8)
-            shapes.append(a.shape)
-            chunks.append(a.reshape(-1))
-        np.save(fb, np.concatenate(chunks))
-        np.save(fs, np.asarray(shapes))
+            return (round(w * r), round(h * r)) if r < 1 else (w, h)
+
+        # pass 1 reads only the image headers (PIL opens lazily), pass 2 decodes straight into a memory-mapped file,
+        # so building the cache needs ~one image of RAM instead of two copies of the whole split
+        shapes = np.asarray([size(*ex["image"].size)[::-1] + (3,) for ex in hf_ds])
+        out = np.lib.format.open_memmap(fb, mode="w+", dtype=np.uint8, shape=(int(shapes.prod(1).sum()),))
+        o = 0
+        for ex, shp in zip(hf_ds, shapes):
+            im = ex["image"].convert("RGB")
+            if im.size != (shp[1], shp[0]):
+                im = im.resize((int(shp[1]), int(shp[0])), Image.BICUBIC)
+            a = np.asarray(im, dtype=np.uint8).reshape(-1)
+            out[o:o + a.size] = a
+            o += a.size
+        out.flush()
+        del out
+        np.save(fs, shapes)
     shapes = np.load(fs)
     offsets = np.concatenate([[0], np.cumsum(shapes.prod(1))])
     return np.load(fb, mmap_mode="r"), shapes, offsets

@@ -26,7 +26,7 @@ FIG.mkdir(parents=True, exist_ok=True)
 
 SLOTS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"]
 MODEL_COLOR = dict(zip(["clip_b32_openai", "clip_b16_openai", "clip_l14_openai", "clip_b32_laion2b",
-                        "siglip_b16_webli", "convnext_b_in22k", "convnext_t_in1k"], SLOTS))
+                        "siglip_b16_webli", "convnext_b_in22k", "convnext_t_in1k", "dinov2_b14_lvd142m"], SLOTS))
 METHOD_COLOR = {"probe": SLOTS[0], "prior": SLOTS[1], "mix": SLOTS[2], "fine-tune": SLOTS[6]}
 GRAY, TEXT, TEXT2 = "#8a8a8a", "#191919", "#666666"
 KS = [1, 2, 4, 8, 16, 32, 60]
@@ -151,6 +151,18 @@ def e6_cost():
     """
     probes = pd.read_csv(RES / "probes.csv")
     bench = pd.read_csv(RES / "cost" / "gpu_benchmark.csv").set_index("model")
+    # E9 (SigLIP fine-tuning) ran on an AMD 7900 XTX, and SigLIP's training step was not benchmarked on the T4:
+    # estimate its T4 training throughput as T4(CLIP B/16) x [7900 XTX: SigLIP / CLIP B/16] (same ViT-B/16 size)
+    xtx_f = RES / "cost" / "gpu_benchmark_7900xtx.csv"
+    estimated = set()
+    if xtx_f.exists():
+        xtx = pd.read_csv(xtx_f).set_index("model")
+        ref = "clip_b16_openai"
+        for key in bench.index:
+            if pd.isna(bench.loc[key, "train_img_per_s"]) and key in xtx.index and ref in xtx.index:
+                bench.loc[key, "train_img_per_s"] = (float(bench.loc[ref, "train_img_per_s"])
+                                                     * xtx.loc[key, "train_img_per_s"] / xtx.loc[ref, "train_img_per_s"])
+                estimated.add(key)
     params = {p.stem.replace("inference_", ""): json.load(open(p))["image_encoder_params_m"]
               for p in (RES / "cost").glob("inference_*.json")}
     ft = finetune_table()
@@ -178,7 +190,8 @@ def e6_cost():
             rows.append({"model": key, "method": "fine-tune", "labels": n_tr, "test_acc": s.test_acc.mean(),
                          "test_std": s.test_acc.std(), "n_seeds": len(s), "gpu_s": gpu,
                          "wall_train_s": s.train_time_s.mean(), "peak_mem_gb": s.peak_mem_gb.mean(),
-                         "trained_params_m": s.trainable_params_m.iloc[0], "params_m": params.get(key)})
+                         "trained_params_m": s.trainable_params_m.iloc[0], "params_m": params.get(key),
+                         "gpu": s.gpu.iloc[0], "gpu_s_estimated": key in estimated})
     df = pd.DataFrame(rows)
     df.to_csv(RES / "table_e6_cost.csv", index=False)
 
@@ -210,8 +223,10 @@ def e6_curves():
     if ft is None:
         return
     keep = ft[(ft.k == 60)]
-    fig, axes = plt.subplots(1, 2, figsize=(6.6, 2.7), sharey=True)
-    for ax, key in zip(axes, ["clip_b16_openai", "convnext_b_in22k"]):
+    keys = [k for k in ("clip_b16_openai", "convnext_b_in22k", "siglip_b16_webli") if k in set(keep.model)]
+    fig, axes = plt.subplots(1, len(keys), figsize=(3.3 * len(keys), 2.7), sharey=True)
+    for ax, key in zip(axes, keys):
+        others = []                                   # labels of the non-chosen lrs, placed below without overlap
         for _, r in keep[keep.model == key].iterrows():
             h = pd.read_json(RES / "finetune" / r.tag / "history.jsonl", lines=True)
             hv = h.dropna(subset=["val_acc"])
@@ -219,10 +234,18 @@ def e6_curves():
             extra_seed = r.seed != 0                  # seeds 1-2 of the chosen lr: thin, unlabelled
             ax.plot(hv.epoch, pct(hv.val_acc), style, lw=0.8 if extra_seed else (1.6 if r.lr_chosen else 1.2),
                     color=MODEL_COLOR[key], alpha=0.5 if extra_seed else (1 if r.lr_chosen else 0.8))
-            if not extra_seed:
-                ax.annotate(f"lr {r.lr:g}" + (" (chosen; thin: seeds 1, 2)" if r.lr_chosen else ""),
-                            (hv.epoch.iloc[-1], pct(hv.val_acc.iloc[-1])), fontsize=6.5, color=TEXT2,
-                            xytext=(-2, 5 if r.lr_chosen else -6), textcoords="offset points", va="center", ha="right")
+            if extra_seed:
+                continue
+            if r.lr_chosen:
+                ax.annotate(f"lr {r.lr:g} (chosen; thin: seeds 1, 2)", (hv.epoch.iloc[-1], pct(hv.val_acc.iloc[-1])),
+                            fontsize=6.5, color=TEXT2, xytext=(-2, 5), textcoords="offset points", va="center", ha="right")
+            else:
+                others.append((pct(hv.val_acc.iloc[-1]), f"lr {r.lr:g}", hv.epoch.iloc[-1]))
+        y_prev = None
+        for y, label, x in sorted(others, reverse=True):
+            y = y - 2.0 if y_prev is None else min(y - 2.0, y_prev - 4.5)
+            ax.text(x - 0.15, y, label, fontsize=6.5, color=TEXT2, va="center", ha="right")
+            y_prev = y
         ax.set_title(PRETTY[key], loc="left")
         ax.set_xlabel("epoch")
     axes[0].set_ylabel("val accuracy (%)")
@@ -358,9 +381,36 @@ def e6_fewshot_table(key="clip_b16_openai"):
     print(df.to_string(index=False))
 
 
+def e11_reliability(key="siglip_b16_webli"):
+    """E11: reliability diagrams (15 equal-width bins, test) of one backbone's zero-shot, probe, prior probe and
+    fine-tuned model (seed 0), before and after temperature scaling (T fitted on val). From 15_calibration.py."""
+    bins = pd.read_csv(RES / "calibration_bins.csv")
+    cal = pd.read_csv(RES / "calibration.csv").set_index(["model", "method", "seed"])
+    methods = [("zero-shot", GRAY, "zero-shot"), ("probe", METHOD_COLOR["probe"], "linear probe"),
+               ("prior", METHOD_COLOR["prior"], "probe + text prior"), ("fine-tune", METHOD_COLOR["fine-tune"], "fine-tuned")]
+    fig, axes = plt.subplots(1, 2, figsize=(6.4, 2.75), sharey=True)
+    for ax, scaled in zip(axes, (False, True)):
+        ax.plot([0, 100], [0, 100], color="#cccccc", lw=1)
+        for m, c, lab in methods:
+            b = bins[(bins.model == key) & (bins.method == m) & (bins.seed == 0) & (bins.scaled == scaled) & (bins.n >= 10)]
+            r = cal.loc[(key, m, 0)]
+            e = r.ece_ts if scaled else r.ece
+            ax.plot(pct(b.conf), pct(b.acc), marker="o", ms=3.5, lw=1.5, color=c,
+                    label=f"{lab}: {pct(e):.1f}" + ("" if scaled else f", T={r['T']:.2f}"))
+        ax.set_xlim(0, 100), ax.set_ylim(0, 100)
+        ax.set_xlabel("confidence (%)")
+        ax.set_title("after temperature scaling (T on val)" if scaled else f"{PRETTY[key]}, as trained", loc="left",
+                     fontsize=9)
+        ax.legend(fontsize=6.3, loc="lower right", title="ECE (%)" + ("" if scaled else ", T fitted on val"),
+                  title_fontsize=6.3, handlelength=1.2, borderaxespad=0.2)
+    axes[0].set_ylabel("test accuracy in bin (%)")
+    fig.tight_layout()
+    save(fig, "e11_reliability")
+
+
 if __name__ == "__main__":
     for fn in (e1_prompts, e3_curves, e4_prior, e6_cost, e6_curves, e7_wiseft, per_class_gain,
-               explain_figure, copy_error_figures, e6_fewshot_table):
+               explain_figure, copy_error_figures, e6_fewshot_table, e11_reliability):
         try:
             fn()
             print("ok", fn.__name__)
