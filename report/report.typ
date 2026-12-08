@@ -395,8 +395,8 @@ DTD accuracy increases up to α = 1.]) <fig-wise>
 #figure(fig("e6_val_curves.png", w: 100%), caption: [Fine-tuning with all labels (E6, E9): validation accuracy per epoch
 for each learning rate (seed 0; the lr is chosen on the best val accuracy) and for two more seeds of the chosen lr.]) <fig-curves>
 
-#figure(fig("per_class_gain_clip_b16_openai.png", w: 85%), caption: [CLIP B/16: per-class test accuracy gain of the
-class descriptions over the 8 plain templates (E1).]) <fig-perclass>
+#figure(fig("per_class_gain_clip_b16_openai.png", w: 85%), caption: [CLIP B/16: per-class test accuracy, zero-shot (x) vs linear probe with all labels, k = 60 (y). Points
+above the diagonal are the classes that labels help; the named ones changed most.]) <fig-perclass>
 
 #figure(fig("e11_reliability.png", w: 90%), caption: [E11: reliability diagrams of SigLIP B/16 on test (15 equal-width
 confidence bins, bins with ≥ 10 images; fine-tuned: seed 0). Left: as trained; the plain probe lies above the diagonal

@@ -65,7 +65,7 @@ GPU part (we used one Colab **T4** through the `colab` CLI, ≈ 1.8 GPU-hours of
 
 ```bash
 colab/remote.sh new T4 && colab/remote.sh sync
-colab/remote.sh start feats  python scripts/01_extract_features.py      # features of all 7 models, cached
+colab/remote.sh start feats  python scripts/01_extract_features.py      # features of all 8 models, cached (we ran DINOv2 later, see E10)
 colab/remote.sh start zs     python scripts/02_zero_shot.py             # E1, E2
 colab/remote.sh start probes python scripts/03_probes.py                # E3, E4, E5
 colab/remote.sh start bench  python scripts/08_benchmark.py             # GPU cost per model
