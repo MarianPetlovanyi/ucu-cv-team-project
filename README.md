@@ -3,7 +3,7 @@
 **Question.** How far does a zero-shot vision-language model get on DTD (47 texture classes), what does training on
 our labels buy, and at what cost?
 
-* Report: `report/report.pdf` (source `report/report.typ`). Experiment journal (hypotheses written before running):
+* Report: `report/report.pdf`, built with LaTeX from `report/report.tex` (`report/report.typ` has the same text for Typst). Experiment journal (hypotheses written before running):
   `report/journal.md`, also in the report appendix.
 * All numbers in the report come from the CSV/JSON files in `results/dtd/`, produced by the scripts below.
 
@@ -36,7 +36,7 @@ scripts/
 colab/remote.sh      run the scripts on a Colab GPU through the `colab` CLI
 splits/dtd_split.json  the fixed train/val split (indices into tanganke/dtd train)
 results/dtd/         every run's output (CSV/JSON, per-epoch JSONL + TensorBoard logs for fine-tuning)
-report/              report.typ -> report.pdf, journal.md (experiment journal), llm_log.md, figures/
+report/              report.tex -> report.pdf (report.typ: same text, Typst), journal.md (experiment journal), llm_log.md, figures/
 tests/               preprocessing matches the HF processors; probe/few-shot sanity checks
 ```
 
@@ -108,7 +108,8 @@ $py scripts/13_significance.py            # paired bootstrap CIs
 $py scripts/15_calibration.py             # E11: calibration.csv, calibration_bins.csv (after 15 --ft_logits)
 $py scripts/07_figures.py                 # all figures and tables
 $py scripts/14_wandb_upload.py --project ucu-cv-dtd   # optional: logged runs, tables and figures to W&B (after `wandb login`)
-cd report && ../.venv/bin/python -c "import typst; typst.compile('report.typ', output='report.pdf')"
+cd report && latexmk -pdf -jobname=report_latex report.tex && cp report_latex.pdf report.pdf   # TeX Live; needs newunicodechar, placeins
+# Typst version of the same text: ../.venv/bin/python -c "import typst; typst.compile('report.typ', output='report_typst.pdf')"
 ```
 
 Not in git (regenerable): `cache/` (frozen features, probe logits and fine-tuned checkpoints, ~280 MB; written by

@@ -24,3 +24,6 @@ report/*.fls
 report/*.fdb_latexmk
 report/*.synctex.gz
 report/report_latex.pdf
+
+# Typst build of the same report (the submitted report/report.pdf is the LaTeX build)
+report/report_typst.pdf
